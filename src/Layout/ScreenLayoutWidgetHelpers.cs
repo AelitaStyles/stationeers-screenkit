@@ -66,6 +66,21 @@ internal static class ScreenLayoutWidgetHelpers {
 		ScreenButtonBuilder.Create(row.transform, label, onSelect, height: 28f, width: -1f, ScreenVariant.Neutral);
 	}
 
+	internal static GameObject CreateWellBar(Transform parent, string name, float height, float spacing) {
+		GameObject bar = UiPrimitives.CreateChild(
+			parent, name, typeof(RectTransform), typeof(Image), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+		UiPrimitives.ConfigureSlicedImage(bar.GetComponent<Image>(), ScreenAssets.FlatFill, ScreenTheme.WellFill, raycastTarget: false);
+		UiPrimitives.ConfigureHorizontalLayout(
+			bar.GetComponent<HorizontalLayoutGroup>(),
+			spacing: spacing,
+			padding: new RectOffset(8, 6, 3, 3),
+			expandHeight: false,
+			alignment: TextAnchor.MiddleLeft
+		);
+		UiPrimitives.SetFixedHeight(bar.GetComponent<LayoutElement>(), height, flexibleWidth: 1f);
+		return bar;
+	}
+
 	internal static GameObject CreateWell(
 		Transform parent,
 		string name,

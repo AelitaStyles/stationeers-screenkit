@@ -32,12 +32,13 @@
 				<li><a href="#screen-device-nav-row">ScreenDeviceNavRow</a></li>
 				<li><a href="#screen-display-builder">ScreenDisplayBuilder</a></li>
 				<li><a href="#screen-gauge">ScreenGauge</a></li>
+				<li><a href="#screen-vector-mesh">ScreenVectorMesh</a></li>
 			</ul>
 		</aside>
 		<div class="page-content">
 			<section class="page-intro">
 				<h1 id="main-content" tabindex="-1">Widgets</h1>
-				<p class="lead">Public API types in Widgets (3 types).</p>
+				<p class="lead">Public API types in Widgets (4 types).</p>
 			</section>
 			<section>
 				<h2 id="screen-device-nav-row"><code>ScreenDeviceNavRow</code></h2>
@@ -85,6 +86,21 @@
 								<td data-label="Signature"><code>public static (TextMeshProUGUI labelText, TextMeshProUGUI valueText) CreateMetricRow( Transform parent, string label, string initialValue = &quot;&quot;, float height = 26f )</code></td>
 								<td data-label="Kind">Method</td>
 								<td data-label="Summary">Creates a compact key-value metric row with a muted left label and bold right-aligned value.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI labelText, TextMeshProUGUI valueText) CreateCompactMetricRow( Transform parent, string label, string initialValue = &quot;-&quot;, float height = 22f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact workstation key-value metric row (<code>12pt</code> muted label, <code>12.5pt</code> bold value).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject Root, Image[] Bars) CreateSignalBars( Transform parent, int barCount = 5, float barWidth = 3.6f, float gap = 2f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a vertical-stepped signal strength bar meter (default 5 bars) matching workstation comms panels.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void RenderSignalBars( Image[] bars, float signal, Color activeColor, Color? inactiveColor = null, bool forceFull = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates a signal strength bar meter from a normalised <code>0..1</code> signal value.</td>
 							</tr>
 							<tr>
 								<td data-label="Signature"><code>public static TextMeshProUGUI CreateWrappedText(Transform parent, string text, Color color, float fontSize = 13f)</code></td>
@@ -193,6 +209,69 @@
 								<td data-label="Signature"><code>public void SetVariant(ScreenVariant variant)</code></td>
 								<td data-label="Kind">Method</td>
 								<td data-label="Summary">Updates the gauge fill colour to match <code>variant</code>, skipping writes when unchanged.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-vector-mesh"><code>ScreenVectorMesh</code></h2>
+				<p class="decl">public static class ScreenVectorMesh &middot; Stationeers.ScreenKit &middot; src/Widgets/ScreenVectorMesh.cs</p>
+				<p>Shared 2D vector geometry primitives for custom <code>MaskableGraphic</code> gauges, maps, schematics, and reticles.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-vector-mesh-members" class="table-wrapper">
+					<table>
+						<caption id="screen-vector-mesh-members">ScreenVectorMesh Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static Vector2 CirclePoint(Vector2 centre, float clockwiseRadFromUp, float radius)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Computes a point on a circle at <code>clockwiseRadFromUp</code> clockwise from 12 o&#39;clock.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddLine(VertexHelper vh, Vector2 a, Vector2 b, float thickness, Color colour)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a thickened quad segment between <code>a</code> and <code>b</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddDashedLine( VertexHelper vh, Vector2 a, Vector2 b, float thickness, Color colour, float dashLen = 7f, float gapLen = 5f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a dashed line between <code>a</code> and <code>b</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddTriangle(VertexHelper vh, Vector2 a, Vector2 b, Vector2 c, Color colour)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a single solid-coloured triangle to <code>vh</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddSquare(VertexHelper vh, Vector2 centre, float halfSize, Color colour)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends an axis-aligned solid square centred at <code>centre</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddConvexPolygon(VertexHelper vh, Vector2[] pts, Color colour)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a triangle-fan convex polygon anchored at <code>pts[0]</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddCentroidFan(VertexHelper vh, Vector2[] pts, Color colour)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a centroid triangle-fan polygon fill for closed convex or star-shaped point loops.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddDisc(VertexHelper vh, Vector2 centre, float radius, Color colour, int segments = 14)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a filled regular polygon approximating a disc.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddRing(VertexHelper vh, Vector2 centre, float radius, float thickness, Color colour, int segments = 36)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends an outlined circle composed of <code>segments</code> line segments.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddArcBand( VertexHelper vh, Vector2 centre, float radius, float thickness, float fromDeg, float toDeg, Color colour, int segmentsForFullSweep = 44, float fullSweepDeg = 220f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Appends a triangle-strip arc band spanning <code>fromDeg</code> to <code>toDeg</code> (measured clockwise in degrees from 12 o&#39;clock).</td>
 							</tr>
 						</tbody>
 					</table>

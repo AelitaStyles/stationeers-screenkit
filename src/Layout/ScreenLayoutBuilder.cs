@@ -144,6 +144,12 @@ public static class ScreenLayoutBuilder {
 	) => ScreenLayoutHeaderHelpers.CreateLcdWell(parent, name, height, padX, padY, spacing);
 
 	/// <summary>
+	/// Creates a sunken <see cref="ScreenTheme.WellFill"/> horizontal toolbar or banner bar.
+	/// </summary>
+	public static GameObject CreateWellBar(Transform parent, string name, float height = 30f, float spacing = 6f) =>
+		ScreenLayoutWidgetHelpers.CreateWellBar(parent, name, height, spacing);
+
+	/// <summary>
 	/// Creates a flexible recessed framed well that expands to fill remaining horizontal and vertical space.
 	/// </summary>
 	public static GameObject CreateWell(

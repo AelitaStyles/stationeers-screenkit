@@ -2947,6 +2947,12 @@ window.DOCS_INDEX = [
     "summary": "Creates a high-contrast ScreenTheme.LcdBlack vertical readout well. Pass height \u003C= 0 to expand vertically."
   },
   {
+    "title": "ScreenLayoutBuilder.CreateWellBar",
+    "page": "Layout",
+    "href": "./layout.html#screen-layout-builder",
+    "summary": "Creates a sunken ScreenTheme.WellFill horizontal toolbar or banner bar."
+  },
+  {
     "title": "ScreenLayoutBuilder.CreateWell",
     "page": "Layout",
     "href": "./layout.html#screen-layout-builder",
@@ -3017,6 +3023,18 @@ window.DOCS_INDEX = [
     "page": "Layout",
     "href": "./layout.html#screen-list-builder",
     "summary": "Creates a reusable, toggleable empty-state block inside listContent that can update its icon, title, and subtitle in place without destroying and recreating UI nodes."
+  },
+  {
+    "title": "ScreenListBuilder.ClearRows",
+    "page": "Layout",
+    "href": "./layout.html#screen-list-builder",
+    "summary": "Destroys all child rows under listContent except an optional preserved keep node."
+  },
+  {
+    "title": "ScreenListBuilder.ClearRows",
+    "page": "Layout",
+    "href": "./layout.html#screen-list-builder",
+    "summary": "Destroys all child rows under listContent while preserving keepEmptyState."
   },
   {
     "title": "ScreenListBuilder.CreateItem",
@@ -3271,6 +3289,24 @@ window.DOCS_INDEX = [
     "summary": "Creates a compact key-value metric row with a muted left label and bold right-aligned value."
   },
   {
+    "title": "ScreenDisplayBuilder.static",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-display-builder",
+    "summary": "Creates a compact workstation key-value metric row (12pt muted label, 12.5pt bold value)."
+  },
+  {
+    "title": "ScreenDisplayBuilder.static",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-display-builder",
+    "summary": "Creates a vertical-stepped signal strength bar meter (default 5 bars) matching workstation comms panels."
+  },
+  {
+    "title": "ScreenDisplayBuilder.RenderSignalBars",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-display-builder",
+    "summary": "Updates a signal strength bar meter from a normalised 0..1 signal value."
+  },
+  {
     "title": "ScreenDisplayBuilder.CreateWrappedText",
     "page": "Widgets",
     "href": "./widgets.html#screen-display-builder",
@@ -3389,5 +3425,71 @@ window.DOCS_INDEX = [
     "page": "Widgets",
     "href": "./widgets.html#screen-gauge",
     "summary": "Updates the gauge fill colour to match variant, skipping writes when unchanged."
+  },
+  {
+    "title": "ScreenVectorMesh",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Shared 2D vector geometry primitives for custom MaskableGraphic gauges, maps, schematics, and reticles."
+  },
+  {
+    "title": "ScreenVectorMesh.CirclePoint",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Computes a point on a circle at clockwiseRadFromUp clockwise from 12 o\u0027clock."
+  },
+  {
+    "title": "ScreenVectorMesh.AddLine",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a thickened quad segment between a and b."
+  },
+  {
+    "title": "ScreenVectorMesh.AddDashedLine",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a dashed line between a and b."
+  },
+  {
+    "title": "ScreenVectorMesh.AddTriangle",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a single solid-coloured triangle to vh."
+  },
+  {
+    "title": "ScreenVectorMesh.AddSquare",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends an axis-aligned solid square centred at centre."
+  },
+  {
+    "title": "ScreenVectorMesh.AddConvexPolygon",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a triangle-fan convex polygon anchored at pts[0]."
+  },
+  {
+    "title": "ScreenVectorMesh.AddCentroidFan",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a centroid triangle-fan polygon fill for closed convex or star-shaped point loops."
+  },
+  {
+    "title": "ScreenVectorMesh.AddDisc",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a filled regular polygon approximating a disc."
+  },
+  {
+    "title": "ScreenVectorMesh.AddRing",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends an outlined circle composed of segments line segments."
+  },
+  {
+    "title": "ScreenVectorMesh.AddArcBand",
+    "page": "Widgets",
+    "href": "./widgets.html#screen-vector-mesh",
+    "summary": "Appends a triangle-strip arc band spanning fromDeg to toDeg (measured clockwise in degrees from 12 o\u0027clock)."
   }
 ];

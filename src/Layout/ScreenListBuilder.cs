@@ -57,6 +57,18 @@ public static class ScreenListBuilder {
 	) => ScreenListEmptyHelpers.CreateEmptyStateHandle(listContent, title, subtitle, icon, minHeight);
 
 	/// <summary>
+	/// Destroys all child rows under <paramref name="listContent"/> except an optional preserved <paramref name="keep"/> node.
+	/// </summary>
+	public static void ClearRows(Transform listContent, GameObject keep = null) =>
+		ScreenListEmptyHelpers.ClearRows(listContent, keep);
+
+	/// <summary>
+	/// Destroys all child rows under <paramref name="listContent"/> while preserving <paramref name="keepEmptyState"/>.
+	/// </summary>
+	public static void ClearRows(Transform listContent, ScreenEmptyState keepEmptyState) =>
+		ScreenListEmptyHelpers.ClearRows(listContent, keepEmptyState?.Root);
+
+	/// <summary>
 	/// Creates a selectable high-contrast row inside a <see cref="Create"/> list content container.
 	/// </summary>
 	public static Button CreateItem(

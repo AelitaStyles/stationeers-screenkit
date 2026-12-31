@@ -11,6 +11,59 @@ using Stationeers.UiKit;
 namespace Stationeers.ScreenKit;
 
 /// <summary>
+/// Internal signal strength bar meter builders backing <see cref="ScreenDisplayBuilder"/>.
+/// </summary>
+internal static class ScreenSignalBarHelpers {
+	internal static (GameObject Root, Image[] Bars) CreateSignalBars(
+		Transform parent,
+		int barCount,
+		float barWidth,
+		float gap
+	) {
+		int count = Mathf.Max(1, barCount);
+		float totalWidth = (count * barWidth) + (Mathf.Max(0, count - 1) * gap);
+		GameObject container = UiPrimitives.CreateChild(parent, "SignalBars", typeof(RectTransform), typeof(LayoutElement));
+		UiPrimitives.SetFixedSize(container.GetComponent<LayoutElement>(), totalWidth, 16f);
+
+		Image[] bars = new Image[count];
+		Color dim = UiTheme.WithAlpha(ScreenTheme.PanelBorder, 0.35f);
+		for (int i = 0; i < count; i++) {
+			float h = 4f + (i * 2.5f);
+			GameObject barGo = UiPrimitives.CreateChild(container.transform, $"Bar_{i}", typeof(RectTransform), typeof(Image));
+			Image img = UiPrimitives.ConfigureSlicedImage(
+				barGo.GetComponent<Image>(), ScreenAssets.FlatFill, dim, raycastTarget: false);
+			RectTransform rt = barGo.GetComponent<RectTransform>();
+			rt.anchorMin = Vector2.zero;
+			rt.anchorMax = Vector2.zero;
+			rt.pivot = Vector2.zero;
+			rt.anchoredPosition = new Vector2(i * (barWidth + gap), 1f);
+			rt.sizeDelta = new Vector2(barWidth, h);
+			bars[i] = img;
+		}
+		return (container, bars);
+	}
+
+	internal static void RenderSignalBars(
+		Image[] bars,
+		float signal,
+		Color activeColor,
+		Color? inactiveColor,
+		bool forceFull
+	) {
+		if (bars == null || bars.Length == 0) {
+			return;
+		}
+		int lit = forceFull ? bars.Length : Mathf.Clamp(Mathf.CeilToInt(signal * bars.Length), 0, bars.Length);
+		Color dim = inactiveColor ?? UiTheme.WithAlpha(ScreenTheme.PanelBorder, 0.35f);
+		for (int i = 0; i < bars.Length; i++) {
+			if (bars[i] != null) {
+				bars[i].color = i < lit ? activeColor : dim;
+			}
+		}
+	}
+}
+
+/// <summary>
 /// Internal table, gauge, and expandable-drawer builders backing <see cref="ScreenDisplayBuilder"/>.
 /// </summary>
 internal static class ScreenDisplayWidgetHelpers {
@@ -166,6 +219,29 @@ internal static class ScreenDisplayWidgetHelpers {
 
 /// <summary>Internal dark LCD result-well, drawer, and stat-card helpers backing <see cref="ScreenDisplayBuilder"/>.</summary>
 internal static class ScreenDisplayResultHelpers {
+	internal static (TextMeshProUGUI labelText, TextMeshProUGUI valueText) CreateCompactMetricRow(
+		Transform parent,
+		string label,
+		string initialValue,
+		float height
+	) {
+		GameObject row = ScreenBuilder.CreateRow(parent, "Metric_" + label, height: height, spacing: 6f);
+		TextMeshProUGUI lbl = UiPrimitives.CreateLabel(row.transform, label, 12f, ScreenTheme.TextMuted, FontStyles.Bold);
+		lbl.enableWordWrapping = false;
+		lbl.overflowMode = TextOverflowModes.Ellipsis;
+		lbl.raycastTarget = false;
+		UiPrimitives.SetFixedHeight(lbl.gameObject.AddComponent<LayoutElement>(), height, flexibleWidth: 1f);
+
+		TextMeshProUGUI val = UiPrimitives.CreateLabel(row.transform, initialValue, 12.5f, ScreenTheme.TextPrimary, FontStyles.Bold);
+		val.alignment = TextAlignmentOptions.MidlineRight;
+		val.enableWordWrapping = false;
+		val.raycastTarget = false;
+		LayoutElement valLe = val.gameObject.AddComponent<LayoutElement>();
+		valLe.flexibleWidth = 0f;
+		valLe.preferredHeight = height;
+		return (lbl, val);
+	}
+
 	internal static GameObject CreateInlineDrawer(Transform parent, string detail, float fontSize) {
 		GameObject drawer = UiPrimitives.CreateChild(
 			parent,

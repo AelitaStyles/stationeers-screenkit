@@ -55,13 +55,17 @@ public sealed class HandheldInspectState {
 	/// (including across mod assemblies) holds keyboard focus.
 	/// </summary>
 	public static bool IsLocalInspectInputActive(Transform screenRoot) {
-		if (WorldManager.IsGamePaused || InputWindowBase.IsInputWindow) {
+		if (WorldManager.IsGamePaused) {
 			return false;
 		}
-		if (screenRoot != null && ScreenInlineInput.IsAnyFocusedUnder(screenRoot)) {
+		if (screenRoot != null
+			&& ScreenInlineInput.IsAnyFocusedUnder(screenRoot)
+			&& !VanillaModalProbe.IsHigherVanillaModalOpen()) {
 			return true;
 		}
-		return MouseModeController.AltKeyDown && KeyManager.InputState != KeyInputState.Typing;
+		return MouseModeController.AltKeyDown
+			&& !InputWindowBase.IsInputWindow
+			&& KeyManager.InputState != KeyInputState.Typing;
 	}
 
 	/// <summary>

@@ -60,6 +60,37 @@ public static class ScreenDisplayBuilder {
 	}
 
 	/// <summary>
+	/// Creates a compact workstation key-value metric row (<c>12pt</c> muted label, <c>12.5pt</c> bold value).
+	/// </summary>
+	public static (TextMeshProUGUI labelText, TextMeshProUGUI valueText) CreateCompactMetricRow(
+		Transform parent,
+		string label,
+		string initialValue = "-",
+		float height = 22f
+	) => ScreenDisplayResultHelpers.CreateCompactMetricRow(parent, label, initialValue, height);
+
+	/// <summary>
+	/// Creates a vertical-stepped signal strength bar meter (default 5 bars) matching workstation comms panels.
+	/// </summary>
+	public static (GameObject Root, Image[] Bars) CreateSignalBars(
+		Transform parent,
+		int barCount = 5,
+		float barWidth = 3.6f,
+		float gap = 2f
+	) => ScreenSignalBarHelpers.CreateSignalBars(parent, barCount, barWidth, gap);
+
+	/// <summary>
+	/// Updates a signal strength bar meter from a normalised <c>0..1</c> signal value.
+	/// </summary>
+	public static void RenderSignalBars(
+		Image[] bars,
+		float signal,
+		Color activeColor,
+		Color? inactiveColor = null,
+		bool forceFull = false
+	) => ScreenSignalBarHelpers.RenderSignalBars(bars, signal, activeColor, inactiveColor, forceFull);
+
+	/// <summary>
 	/// Creates a word-wrapped text label that expands vertically inside a <see cref="VerticalLayoutGroup"/>.
 	/// </summary>
 	public static TextMeshProUGUI CreateWrappedText(Transform parent, string text, Color color, float fontSize = 13f) {

@@ -107,6 +107,18 @@ internal static class ScreenListScrollHelpers {
 /// Internal LCD backdrop, step-button column, and empty-state helpers backing <see cref="ScreenListBuilder"/>.
 /// </summary>
 internal static class ScreenListEmptyHelpers {
+	internal static void ClearRows(Transform listContent, GameObject keep) {
+		if (listContent == null) {
+			return;
+		}
+		for (int i = listContent.childCount - 1; i >= 0; i--) {
+			GameObject child = listContent.GetChild(i).gameObject;
+			if (child != keep) {
+				UnityEngine.Object.Destroy(child);
+			}
+		}
+	}
+
 	internal static void AttachLcdBackdrop(Transform wellTransform) {
 		Image backdrop = UiPrimitives.CreateStretchedImage(
 			wellTransform, "LcdBackdrop", null, ScreenTheme.LcdBlack,

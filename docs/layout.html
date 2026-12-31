@@ -465,6 +465,11 @@
 								<td data-label="Summary">Creates a high-contrast <code>ScreenTheme.LcdBlack</code> vertical readout well. Pass <code>height</code> &lt;= 0 to expand vertically.</td>
 							</tr>
 							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateWellBar(Transform parent, string name, float height = 30f, float spacing = 6f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a sunken <code>ScreenTheme.WellFill</code> horizontal toolbar or banner bar.</td>
+							</tr>
+							<tr>
 								<td data-label="Signature"><code>public static GameObject CreateWell( Transform parent, string name, bool verticalLayout = false, int padding = 14, float spacing = 4f )</code></td>
 								<td data-label="Kind">Method</td>
 								<td data-label="Summary">Creates a flexible recessed framed well that expands to fill remaining horizontal and vertical space.</td>
@@ -531,6 +536,16 @@
 								<td data-label="Signature"><code>public static ScreenEmptyState CreateEmptyStateHandle( Transform listContent, string title = null, string subtitle = null, Sprite icon = null, float minHeight = 80f )</code></td>
 								<td data-label="Kind">Method</td>
 								<td data-label="Summary">Creates a reusable, toggleable empty-state block inside <code>listContent</code> that can update its icon, title, and subtitle in place without destroying and recreating UI nodes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ClearRows(Transform listContent, GameObject keep = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Destroys all child rows under <code>listContent</code> except an optional preserved <code>keep</code> node.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ClearRows(Transform listContent, ScreenEmptyState keepEmptyState)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Destroys all child rows under <code>listContent</code> while preserving <code>keepEmptyState</code>.</td>
 							</tr>
 							<tr>
 								<td data-label="Signature"><code>public static Button CreateItem( Transform listContent, string text, Action onClick, bool selected = false, float height = 32f, float fontSize = 15f )</code></td>
