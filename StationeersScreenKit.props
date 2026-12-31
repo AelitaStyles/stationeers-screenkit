@@ -1,0 +1,14 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!--
+		Shared source-package import for Stationeers Screen Kit (WorldSpace 3D screens,
+		consoles, computers, handheld tablets, and monochrome LCDs). Layered on top of
+		Stationeers UI Kit with zero dependency on Stationeers.ModKit.
+
+		Usage in your mod's .csproj:
+			<Import Project="../stationeers-uikit/StationeersUiKit.props" />
+			<Import Project="../stationeers-screenkit/StationeersScreenKit.props" />
+	-->
+	<ItemGroup>
+		<Compile Include="$(MSBuildThisFileDirectory)src/**/*.cs" LinkBase="StationeersScreenKit" />
+	</ItemGroup>
+</Project>

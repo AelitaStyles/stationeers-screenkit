@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Layout | Stationeers ScreenKit</title>
+	<meta name="description" content="API reference for Layout in Stationeers ScreenKit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers ScreenKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./core.html">Core</a></li>
+					<li><a href="./hosts.html">Hosts</a></li>
+					<li><a href="./inputs.html">Inputs</a></li>
+					<li><a href="./layout.html" aria-current="page">Layout</a></li>
+					<li><a href="./widgets.html">Widgets</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#screen-breadcrumb-bar">ScreenBreadcrumbBar</a></li>
+				<li><a href="#screen-builder">ScreenBuilder</a></li>
+				<li><a href="#screen-dialog-overlay">ScreenDialogOverlay</a></li>
+				<li><a href="#screen-dialog-overlay-confirm-request">ScreenDialogOverlay.ConfirmRequest</a></li>
+				<li><a href="#screen-dialog-overlay-prompt-request">ScreenDialogOverlay.PromptRequest</a></li>
+				<li><a href="#screen-empty-state">ScreenEmptyState</a></li>
+				<li><a href="#screen-kiosk-idle-view">ScreenKioskIdleView</a></li>
+				<li><a href="#screen-layout-builder">ScreenLayoutBuilder</a></li>
+				<li><a href="#screen-list-builder">ScreenListBuilder</a></li>
+				<li><a href="#screen-menu-bar">ScreenMenuBar</a></li>
+				<li><a href="#screen-menu-item">ScreenMenuItem</a></li>
+				<li><a href="#screen-overlay-helper">ScreenOverlayHelper</a></li>
+				<li><a href="#screen-tab-bar">ScreenTabBar</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Layout</h1>
+				<p class="lead">Public API types in Layout (13 types).</p>
+			</section>
+			<section>
+				<h2 id="screen-breadcrumb-bar"><code>ScreenBreadcrumbBar</code></h2>
+				<p class="decl">public sealed class ScreenBreadcrumbBar &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenBreadcrumbBar.cs</p>
+				<p>Sunken clickable path breadcrumb bar for WorldSpace workstation file browsers (matching Delightful Diegetics&#39; <code>FramedWell</code> address-bar standard).</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-breadcrumb-bar-members" class="table-wrapper">
+					<table>
+						<caption id="screen-breadcrumb-bar-members">ScreenBreadcrumbBar Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public RectTransform Root { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Root container of the framed breadcrumb well.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenBreadcrumbBar Create(Transform parent, float height = 25f, float minWidth = 70f, string name = &quot;BreadcrumbWell&quot;)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible framed breadcrumb bar inside <code>parent</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetPath(string rootLabel, string currentDir, Action&lt;string&gt; onNavigate)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Rebuilds the clickable slash-separated breadcrumb trail for <code>rootLabel</code> and slash-delimited <code>currentDir</code>, skipping work when unchanged.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-builder"><code>ScreenBuilder</code></h2>
+				<p class="decl">public static class ScreenBuilder &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenBuilder.cs</p>
+				<p>Builds WorldSpace screen roots, headers, framed panels, and row/column layouts for <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, and <code>Assets.Scripts.Objects.Electrical.Laptop</code> devices.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-builder-members">ScreenBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject root, RectTransform content) Mount( Motherboard motherboard, string name, ScreenStyle style = ScreenStyle.Terminal, float referenceSize = 400f, ScreenScaleMode scaleMode = ScreenScaleMode.FitReference )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a screen root, registers it in <code>motherboard</code>&#39;s <code>Screens</code> list, and mounts it immediately if the board is already inserted into a computer or console.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject root, RectTransform content) Create( string name, ScreenStyle style = ScreenStyle.Terminal, float referenceSize = 400f, Transform parent = null, ScreenScaleMode scaleMode = ScreenScaleMode.FitReference )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a full-bleed WorldSpace screen root managed by a <code>ScreenViewportScaler</code>. Pass <code>ScreenScaleMode.PhysicalDensity</code> to gain proportionally more virtual layout space on physically larger screens (such as 2&#215;2 or 3&#215;3 LargeConsoleMod displays).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetBackdropColor(GameObject screenRoot, Color color)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the rounded surface backdrop colour of a screen root created by <code>Create</code> or <code>Mount</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject row, TextMeshProUGUI label) CreateHeader( Transform parent, string title, bool muted = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a bezel-safe uppercase screen header row. When <code>muted</code> is <code>true</code>, centres a subtle console label (live Console style); otherwise left-aligns a bold terminal title so tabs or badges can be added to <code>row</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static RectTransform CreateFramedPanel( Transform parent, string name = &quot;Panel&quot;, float height = -1f, int padding = 12, float spacing = 8f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a Comms-style dark panel with a 2 px steel border. Pass <code>height</code> &lt;= 0 to fill the remaining height.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateRow(Transform parent, string name, float height = -1f, float spacing = 8f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a horizontal layout row. Pass <code>height</code> &lt;= 0 to stretch vertically.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateColumn(Transform parent, string name, float width = -1f, float spacing = 8f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a vertical layout column. Pass <code>width</code> &lt;= 0 to stretch across a row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreatePage(Transform parent, string name, float spacing = 8f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible vertical page container inside a screen viewport for multi-page screens (toggle <code>GameObject.SetActive</code> to switch pages).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Image CreateDivider(Transform parent)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a 2 px horizontal steel divider line.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Image CreateDivider(Transform parent, float height, Color color)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a horizontal divider line with an explicit thickness and colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateSectionHeader(Transform parent, string text)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a muted uppercase section caption label for WorldSpace config and terminal screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateSectionHeader( Transform parent, string text, Color color, float fontSize = 13f, float height = 20f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a coloured section sub-heading label with configurable font size and height.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Transform CreateCollapsibleSection( Transform parent, RectTransform layoutRoot, string title, bool defaultExpanded = true, float headerHeight = 24f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a collapsible section header with a chevron toggle button and returns its vertical body container.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (RectTransform header, Transform body) CreateCollapsiblePane( Transform parent, RectTransform layoutRoot, string title, bool defaultExpanded = true, bool nested = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a self-contained collapsible pane with a full-width clickable header bar and right-aligned chevron. Top-level panes (<code>nested</code> = <code>false</code>) sit inside a bordered well card; nested panes (<code>nested</code> = <code>true</code>) render a compact header bar with a vertical left guide rail on the body.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateSpacer(Transform parent, float height)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds an invisible fixed-height spacer inside a vertical layout container.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (RectTransform surface, Image background) CreateRoundedSurface( RectTransform viewport, Color fillColor, string name = &quot;Surface&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a full-face rounded surface inside <code>viewport</code> whose margin and corner radius automatically match the physical bezel geometry across 1&#215;1, 2&#215;2, and 3&#215;3 consoles.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static string GetCustomThingTitle(Assets.Scripts.Objects.Thing thing)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>thing</code>&#39;s custom name in uppercase when explicitly renamed with a Labeller, or <code>null</code> when blank or still matching the source prefab&#39;s default <code>Thing.CustomName</code> or <code>Thing.DisplayName</code> (such as modded consoles baked with &quot;Console 1x2&quot;).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-dialog-overlay"><code>ScreenDialogOverlay</code></h2>
+				<p class="decl">public sealed class ScreenDialogOverlay &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenDialogOverlay.cs</p>
+				<p>Diegetic WorldSpace in-screen dialog overlay hosted inside a Console, Computer, Laptop, or Tablet screen <code>RectTransform</code>. Renders text prompts and destructive confirmations directly on the 3D screen glass instead of opening out-of-universe HUD popup modals.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-dialog-overlay-members" class="table-wrapper">
+					<table>
+						<caption id="screen-dialog-overlay-members">ScreenDialogOverlay Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool IsOpen</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether an in-screen prompt or confirmation dialog is currently displayed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenDialogOverlay Create( RectTransform hostRoot, bool unlockCursor = false, Func&lt;bool&gt; focusValidator = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a diegetic dialog overlay controller mounted on <code>hostRoot</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ShowPrompt(PromptRequest request)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Displays an in-screen text prompt card configured by <code>request</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ShowPrompt( string title, string placeholder, string initialValue, Action&lt;string&gt; onSubmit, string confirmLabel = &quot;OK&quot;, bool allowEmpty = false, int characterLimit = 0 )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Displays an in-screen text prompt card with an auto-focused <code>ScreenInlineInput</code>. Pressing Enter or clicking confirm submits the trimmed value; Escape, Cancel, or clicking the scrim dismisses.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ShowConfirm(ConfirmRequest request)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Displays an in-screen confirmation card configured by <code>request</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ShowConfirm( string title, string body, string confirmLabel, Action onConfirm, ScreenVariant confirmVariant = ScreenVariant.Danger )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Displays an in-screen confirmation card (for destructive actions such as Delete, Wipe, or Unformat). Pressing Escape, Cancel, or clicking the scrim dismisses.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Dismiss()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Blurs any active prompt input and destroys the active in-screen dialog overlay.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-dialog-overlay-confirm-request"><code>ScreenDialogOverlay.ConfirmRequest</code></h2>
+				<p class="decl">public sealed class ConfirmRequest &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenDialogOverlay.cs</p>
+				<p>Declarative request options for <code>ShowConfirm(ConfirmRequest)</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-dialog-overlay-confirm-request-members" class="table-wrapper">
+					<table>
+						<caption id="screen-dialog-overlay-confirm-request-members">ScreenDialogOverlay.ConfirmRequest Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string Title { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Header title displayed at the top of the card.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Body { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Explanatory body copy displayed above the action buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ConfirmLabel { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Confirm button label (defaults to <code>Confirm</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ScreenVariant ConfirmVariant { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Confirm button colour variant (defaults to <code>ScreenVariant.Danger</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action OnConfirm { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Callback invoked when the user confirms.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-dialog-overlay-prompt-request"><code>ScreenDialogOverlay.PromptRequest</code></h2>
+				<p class="decl">public sealed class PromptRequest &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenDialogOverlay.cs</p>
+				<p>Declarative request options for <code>ShowPrompt(PromptRequest)</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-dialog-overlay-prompt-request-members" class="table-wrapper">
+					<table>
+						<caption id="screen-dialog-overlay-prompt-request-members">ScreenDialogOverlay.PromptRequest Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string Title { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Header title displayed at the top of the card.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Placeholder { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Placeholder hint shown inside an empty input field.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string InitialValue { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Initial value populated in the input field.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string ConfirmLabel { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Confirm button text (defaults to <code>OK</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool AllowEmpty { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether submitting a blank value is permitted.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int CharacterLimit { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional maximum character count (<code>0</code> = unlimited).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; OnSubmit { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Callback invoked with the submitted trimmed text.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-empty-state"><code>ScreenEmptyState</code></h2>
+				<p class="decl">public sealed class ScreenEmptyState &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenEmptyState.cs</p>
+				<p>Reusable handle for a centred empty-state block created by <code>ScreenListBuilder.CreateEmptyStateHandle</code>, allowing in-place updates and visibility toggling without destroying and recreating GameObjects.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-empty-state-members" class="table-wrapper">
+					<table>
+						<caption id="screen-empty-state-members">ScreenEmptyState Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public GameObject Root { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Root container GameObject of this empty-state block.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Show(string title, string subtitle = null, Sprite icon = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Shows the empty state and updates its icon, title, and optional subtitle.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Hide()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Hides the empty-state block.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-kiosk-idle-view"><code>ScreenKioskIdleView</code></h2>
+				<p class="decl">public sealed class ScreenKioskIdleView &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenKioskIdleView.cs</p>
+				<p>Reusable kiosk idle screen with a full-surface tap target, dual animated pulse rings, centred badge slot, title, and &quot;TOUCH TO ACCESS&quot; prompt that adapts between stacked (1x1/1x2) and side-by-side (2x1 wide) console layouts.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-kiosk-idle-view-members" class="table-wrapper">
+					<table>
+						<caption id="screen-kiosk-idle-view-members">ScreenKioskIdleView Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public GameObject Root { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Root GameObject of the idle screen.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public RectTransform BadgeStage { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Square 1:1 badge stage inside the idle view (holds pulse rings and badge graphic).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public TextMeshProUGUI TitleLabel { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Primary uppercase title label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public TextMeshProUGUI HintLabel { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Secondary &quot;TOUCH TO ACCESS&quot; hint label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenKioskIdleView Create( RectTransform stage, string title, Action onTap, Color? accentColor = null, Sprite badgeSprite = null, string hint = &quot;TOUCH TO ACCESS&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a kiosk idle screen inside <code>stage</code> with optional direct <code>badgeSprite</code>. Callers that need a custom badge (such as a tinted circle + RawImage icon) can pass <code>null</code> and add children directly to <code>BadgeStage</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetAccentColor(Color accentColor)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the accent colour used for the animated pulse rings.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetTitle(string title)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the idle screen title text.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ApplyLayout(bool isWide)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Positions the badge and title stack for wide (2x1) or stacked (1x1) viewports.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ApplyLayout(ScreenAspectLayout layout)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Positions the badge and title stack for Square (1x1), Wide (2x1), or Tall (1x2) viewports.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void AnimatePingRings(float periodSeconds = DefaultPingPeriodSeconds)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Advances the dual expanding pulse rings using <code>Time.unscaledTime</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (RectTransform fill, Image fillImage) CreateTimeoutBar( Transform parent, Color? accentColor = null, float height = 3f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a thin auto-return timeout bar along the bottom of an active kiosk view, returning the fill <code>RectTransform</code> and its <code>Image</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-layout-builder"><code>ScreenLayoutBuilder</code></h2>
+				<p class="decl">public static class ScreenLayoutBuilder &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenLayoutBuilder.cs</p>
+				<p>Shared WorldSpace screen layout and composite widget helpers for in-game consoles, computers, and tablets.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-layout-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-layout-builder-members">ScreenLayoutBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static RectTransform CreateMaskedSurface( RectTransform viewport, Color backgroundColor, string name, RectOffset padding, float spacing )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a rounded, masked screen surface with a vertical layout group.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateVerticalView(RectTransform parent, string name, RectOffset padding, float spacing)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a full-stretch vertical view container inside a parent stage.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateSubPageHeader( Transform parent, string title, Action onBack, string rowName = &quot;SubPageHeader&quot;, bool ellipsis = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a sub-page header row with a &quot;&lt; Back&quot; button and a bold title label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateFramedColorChip(Transform parent, Color color, bool dimmed, Action onClick)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a framed 28x28 clickable colour chip aligned with configuration list row buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateColoredToggleRow( Transform parent, string rowName, bool isOn, Color chipColor, string label, Action onToggle, Action onSelect )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a list row with an ON/OFF toggle button, a 28x28 colour chip, and a selectable label button.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI AddRichBlock( Transform parent, string text, Action&lt;string&gt; onLinkClick = null, Color? color = null, float fontSize = 13f, float lineSpacing = 22f, float paragraphSpacing = 85f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds a word-wrapped rich-text block with normalised paragraph breaks, comfortable line/paragraph spacing, and optional inline TMP <code>&lt;link=&quot;Id&quot;&gt;</code> click handling. Returns <code>null</code> if <code>text</code> is blank.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AddLinkChips( Transform parent, IReadOnlyList&lt;(string key, string label)&gt; links, Action&lt;string&gt; onSelect, int maxItems = 12, float rowHeight = 26f, float spacing = 5f, string rowPrefix = &quot;LinkRow&quot;, Sprite icon = null, Color? iconColor = null, int columns = 2 )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Renders a list of keyed labels as a wrapping 2-column grid of clickable navigation chips.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI title, TextMeshProUGUI badge) CreateBadgedHeader( Transform parent, string defaultTitle, string defaultBadge, float height = 28f, float titleSize = 16f, float badgeSize = 12f, Color? badgeColor = null, string rowName = &quot;Header&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a single-row screen header with an ellipsised left-aligned title and a right-aligned status badge.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI title, TextMeshProUGUI badge) CreateIconBadgedHeader( Transform parent, string defaultTitle, string defaultBadge, Sprite icon, float height = 28f, float titleSize = 16f, float badgeSize = 12f, Color? badgeColor = null, Color? iconColor = null, string rowName = &quot;Header&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a single-row screen header with a left monochrome icon, ellipsised title, and right-aligned status badge.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateLcdWell( Transform parent, string name, float height = -1f, int padX = 10, int padY = 6, float spacing = 2f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a high-contrast <code>ScreenTheme.LcdBlack</code> vertical readout well. Pass <code>height</code> &lt;= 0 to expand vertically.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateWell( Transform parent, string name, bool verticalLayout = false, int padding = 14, float spacing = 4f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible recessed framed well that expands to fill remaining horizontal and vertical space.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateFooterLabel( Transform parent, string initialText, float fontSize = 13f, float height = 22f, Color? color = null, FontStyles style = FontStyles.Normal )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a centred, single-line ellipsised footer or caption label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateStatStrip( Transform parent, string name, float height = 68f, float spacing = 8f, int paddingX = 14, int paddingY = 8 )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a framed horizontal well locked to <code>height</code> for side-by-side <code>ScreenDisplayBuilder.CreateStatTile</code> readouts.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (RectTransform Left, RectTransform Right) CreateSplitPane( Transform parent, string name = &quot;SplitBody&quot;, float leftWeight = 0.35f, float leftMinWidth = 160f, float leftPreferredWidth = 200f, float rightMinWidth = 260f, float rightPreferredWidth = 380f, int panePadding = 8, float paneSpacing = 6f, float gap = 8f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible two-panel framed split layout (left list pane + right detail pane) for wide Console and Computer terminal screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateWideRow(Transform parent, string name, float spacing = 10f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible horizontal container used to arrange two-column layouts on wide (2x1) screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateFlexColumn(Transform parent, string name, float flexibleWidth = 1f, float spacing = 8f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible vertical column inside a multi-column layout container.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetFlexibleLayout(LayoutElement layoutElement, float flexibleWidth = 1f, float flexibleHeight = 1f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears fixed height constraints on <code>layoutElement</code> so it expands flexibly in both axes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ReparentInOrder(Transform parent, int startSiblingIndex, params Transform[] children)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Moves each non-null child under <code>parent</code> and sets contiguous sibling indices starting at <code>startSiblingIndex</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-list-builder"><code>ScreenListBuilder</code></h2>
+				<p class="decl">public static class ScreenListBuilder &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenListBuilder.cs</p>
+				<p>Builds sunken vertical scroll lists with page-proportional <code>▲</code> / <code>▼</code> crosshair step buttons and selectable high-contrast list rows for in-game screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-list-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-list-builder-members">ScreenListBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static (ScrollRect scroll, RectTransform content, Button stepUpButton, Button stepDownButton) Create( Transform parent, float height = -1f, bool showFrame = true, bool autoHideStepButtons = false, bool showStepButtons = true, float itemSpacing = 4f, bool lcdBackdrop = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a scroll list with a flat scrollbar and optional right-hand <code>▲</code> / <code>▼</code> step buttons for 3D crosshair scrolling. Pass <code>showFrame</code> = <code>false</code> for a frameless reading pane, <code>autoHideStepButtons</code> = <code>true</code> to hide step buttons when content fits, or <code>showStepButtons</code> = <code>false</code> on workstation screens that use mouse-wheel and scrollbar scrolling.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateEmptyState( Transform listContent, string title, string subtitle = null, Sprite icon = null, float minHeight = 80f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds a centred empty-state block (optional muted icon, bold title, and hint caption) inside a list container.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenEmptyState CreateEmptyStateHandle( Transform listContent, string title = null, string subtitle = null, Sprite icon = null, float minHeight = 80f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a reusable, toggleable empty-state block inside <code>listContent</code> that can update its icon, title, and subtitle in place without destroying and recreating UI nodes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateItem( Transform listContent, string text, Action onClick, bool selected = false, float height = 32f, float fontSize = 15f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a selectable high-contrast row inside a <code>Create</code> list content container.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateItem( Transform listContent, string text, Texture icon, Action onClick, bool selected = false, float height = 32f, Color? iconColor = null, float fontSize = 15f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a selectable high-contrast row with a left-aligned <code>Texture</code> icon thumbnail (for example a <code>Texture2D</code> icon). When <code>icon</code> is <code>null</code>, the icon column is still reserved so text stays aligned with sibling icon rows.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateItem( Transform listContent, string text, Sprite icon, Action onClick, bool selected = false, float height = 32f, Color? iconColor = null, float fontSize = 15f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a selectable high-contrast row with a left-aligned <code>Sprite</code> icon thumbnail (for example a vanilla <code>Thing.Thumbnail</code> sprite). When <code>icon</code> is <code>null</code>, the icon column is still reserved so text stays aligned with sibling icon rows.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetItemSelected(Button item, bool selected)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates a list item row&#39;s selection state (dark slate when unselected, light off-white with dark text when selected).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetItemIcon(Button item, Sprite icon)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the <code>Sprite</code> icon on a list item row created with the <code>Sprite</code> overload of <code>CreateItem</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI AttachRightTag( Button item, string tagText, bool selected, float tagWidth = 76f, Color? color = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Attaches a right-aligned uppercase tag label (such as a status or category badge) to a list item created by <code>CreateItem(Transform, string, Action, bool, float)</code> and trims the primary label&#39;s right edge so the two never overlap.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateMultiColumnGrid&lt;T&gt;( Transform parent, IReadOnlyList&lt;T&gt; items, int columns, string rowPrefix, float rowHeight, float spacing, Action&lt;Transform, T&gt; renderCell, int maxItems = int.MaxValue, Predicate&lt;T&gt; isWide = null, List&lt;GameObject&gt; createdRows = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Lays out <code>items</code> in balanced <code>columns</code>-wide rows, padding incomplete trailing rows with flexible spacers so every cell maintains equal column width. When <code>isWide</code> is provided, wide items are placed underneath as full-width single-column rows.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateGridCard( Transform rowParent, string title, Sprite icon, Action onClick, float height = 30f, float fontSize = 13f, Color? iconColor = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible-width clickable card suitable for a 2-column grid row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool HandleScrollDelta(ScrollRect scroll, Vector2 scrollDelta, float stepPixels = 42f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Applies a mouse-wheel <code>scrollDelta</code> to <code>scroll</code> in pixel steps. Returns <code>true</code> if the scroll delta was consumed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateGridSpacer(Transform rowParent)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds an invisible flexible spacer cell to balance an odd-length 2-column row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ScrollToChild(ScrollRect scroll, RectTransform target)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Scrolls <code>scroll</code> vertically so the top edge of <code>target</code> (including children nested inside sub-containers) sits flush with the top of the viewport.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-menu-bar"><code>ScreenMenuBar</code></h2>
+				<p class="decl">public sealed class ScreenMenuBar : MonoBehaviour &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenMenuBar.cs</p>
+				<p>Classic workstation dropdown menu bar (<code>File</code>, <code>Edit</code>, <code>View</code>, etc.) for 3D WorldSpace <code>ScreenStyle.Terminal</code> screens. Popups mount inside the screen&#39;s top-level overlay container so they render above sibling content and share the host <code>MyGraphicsRaycaster</code> without spawning extra canvases.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-menu-bar-members" class="table-wrapper">
+					<table>
+						<caption id="screen-menu-bar-members">ScreenMenuBar Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool IsMenuOpen</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether any dropdown menu in this bar is currently open.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenMenuBar Create(Transform barRow, RectTransform overlayHost)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a menu bar controller attached to <code>barRow</code>, mounting floating dropdown popups inside <code>overlayHost</code> (typically the screen&#39;s root content rect).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Button AddMenu(string title, IReadOnlyList&lt;ScreenMenuItem&gt; items, float width = 46f, float height = 22f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds a top-level menu trigger button (e.g. <code>File</code>) with its dropdown items.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void CloseMenu()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Closes any open dropdown menu and destroys its overlay.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-menu-item"><code>ScreenMenuItem</code></h2>
+				<p class="decl">public sealed class ScreenMenuItem &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenMenuBar.cs</p>
+				<p>Single command or divider entry inside a <code>ScreenMenuBar</code> dropdown menu.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-menu-item-members" class="table-wrapper">
+					<table>
+						<caption id="screen-menu-item-members">ScreenMenuItem Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string Label { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Display label shown on the left of the menu row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Shortcut { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional keyboard shortcut hint shown right-aligned in muted text (e.g. <code>Ctrl+S</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action OnClick { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Action invoked when the user clicks this item.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; IsEnabled { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional predicate evaluated when the menu opens to determine if the item is enabled.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; IsChecked { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional predicate evaluated when the menu opens to show a check prefix.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsDivider { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">When <code>true</code>, renders a thin horizontal separator instead of a clickable row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenMenuItem Command( string label, Action onClick, string shortcut = null, Func&lt;bool&gt; isEnabled = null, Func&lt;bool&gt; isChecked = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a clickable menu command item.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenMenuItem Divider()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a horizontal divider item.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-overlay-helper"><code>ScreenOverlayHelper</code></h2>
+				<p class="decl">public static class ScreenOverlayHelper &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenOverlayHelper.cs</p>
+				<p>Shared full-viewport click-catcher / dimmed scrim builder for WorldSpace overlays, popups, and dialogs.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-overlay-helper-members" class="table-wrapper">
+					<table>
+						<caption id="screen-overlay-helper-members">ScreenOverlayHelper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color DefaultScrimColor = new(0.03f, 0.04f, 0.05f, 0.78f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Default dark translucent scrim tint used behind in-screen dialogs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateDismissScrim( Transform hostRoot, string name, Color color, Action onDismiss )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a layout-ignored stretched click-catcher overlay inside <code>hostRoot</code> that invokes <code>onDismiss</code> when clicked.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-tab-bar"><code>ScreenTabBar</code></h2>
+				<p class="decl">public sealed class ScreenTabBar &middot; Stationeers.ScreenKit &middot; src/Layout/ScreenTabBar.cs</p>
+				<p>Compact horizontal tab strip for WorldSpace terminal screens, highlighting the active tab with <code>ScreenVariant.Light</code> and toggling optional bound content panels automatically.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-tab-bar-members" class="table-wrapper">
+					<table>
+						<caption id="screen-tab-bar-members">ScreenTabBar Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public GameObject Root { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Root GameObject containing the horizontal tab buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int SelectedIndex</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Currently active zero-based tab index.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int Count</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Number of tabs in this strip.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenTabBar Create( Transform parent, IReadOnlyList&lt;string&gt; labels, Action&lt;int&gt; onSelected = null, float height = 26f, float tabWidth = 76f, float spacing = 4f, int initialIndex = 0 )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a horizontal tab bar with the given <code>labels</code> inside <code>parent</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void BindPanels(params GameObject[] panels)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Binds content panels corresponding to each tab index so selecting a tab automatically toggles visibility.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Select(int index, bool notify = true)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Selects the tab at <code>index</code>, updating button variants and bound panel visibility.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers ScreenKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

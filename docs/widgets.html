@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Widgets | Stationeers ScreenKit</title>
+	<meta name="description" content="API reference for Widgets in Stationeers ScreenKit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers ScreenKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./core.html">Core</a></li>
+					<li><a href="./hosts.html">Hosts</a></li>
+					<li><a href="./inputs.html">Inputs</a></li>
+					<li><a href="./layout.html">Layout</a></li>
+					<li><a href="./widgets.html" aria-current="page">Widgets</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#screen-device-nav-row">ScreenDeviceNavRow</a></li>
+				<li><a href="#screen-display-builder">ScreenDisplayBuilder</a></li>
+				<li><a href="#screen-gauge">ScreenGauge</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Widgets</h1>
+				<p class="lead">Public API types in Widgets (3 types).</p>
+			</section>
+			<section>
+				<h2 id="screen-device-nav-row"><code>ScreenDeviceNavRow</code></h2>
+				<p class="decl">public sealed class ScreenDeviceNavRow &middot; Stationeers.ScreenKit &middot; src/Widgets/ScreenDeviceNavRow.cs</p>
+				<p>Reusable console navigation row (<code>&lt; Title (1/N) &gt;</code>) with auto-sizing ellipsis title and automatic single-item arrow hiding.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-device-nav-row-members" class="table-wrapper">
+					<table>
+						<caption id="screen-device-nav-row-members">ScreenDeviceNavRow Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public GameObject Root</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Root GameObject of the navigation row.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ScreenDeviceNavRow( Transform parent, Action onPrev, Action onNext, string name = &quot;DeviceNav&quot;, float height = 30f, float buttonWidth = 34f, float fontSize = 14f, string initialText = &quot;&quot; )</code></td>
+								<td data-label="Kind">Constructor</td>
+								<td data-label="Summary">Creates a prev/next navigation row inside <code>parent</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Render( bool hasItem, string title, int index, int count, bool hideRowWhenEmpty = false, string emptyText = &quot;NONE&quot; )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates visibility, arrow button states, and formatted title. When <code>hideRowWhenEmpty</code> is <code>true</code>, hides the entire row when <code>hasItem</code> is <code>false</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-display-builder"><code>ScreenDisplayBuilder</code></h2>
+				<p class="decl">public static class ScreenDisplayBuilder &middot; Stationeers.ScreenKit &middot; src/Widgets/ScreenDisplayBuilder.cs</p>
+				<p>Builds display widgets (readouts, metric rows, status badges, and gauges) that can be updated in-place on in-game Consoles, Computers, and Laptops.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-display-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-display-builder-members">ScreenDisplayBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI titleLabel, TextMeshProUGUI valueLabel, TextMeshProUGUI unitLabel) CreateReadout( Transform parent, string title, string initialValue = &quot;-&quot;, string unit = null, float height = -1f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a centred readout (title, large value, and unit) and returns the text handles for live updates.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI labelText, TextMeshProUGUI valueText) CreateMetricRow( Transform parent, string label, string initialValue = &quot;&quot;, float height = 26f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact key-value metric row with a muted left label and bold right-aligned value.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateWrappedText(Transform parent, string text, Color color, float fontSize = 13f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a word-wrapped text label that expands vertically inside a <code>VerticalLayoutGroup</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (RectTransform Fill, Image FillImage) CreateFlatProgressBar( Transform parent, string name, float height, Color trackColor, Color fillColor, float initialFill = 0f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flat horizontal progress bar (track + anchor-scaled fill) with configurable colours and height.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateInlineDrawer(Transform parent, string detail, float fontSize = 12f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a recessed inline detail panel displaying wrapped metadata text.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateExpandableMetricRow( Transform parent, RectTransform layoutRoot, string label, string value, string detail, float metricHeight = 22f, float buttonHeight = 26f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Adds a metric row, or a tap-to-expand button with an inline detail drawer when <code>detail</code> is present.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void CreateTable(Transform parent, IReadOnlyList&lt;IReadOnlyList&lt;string&gt;&gt; rows)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Renders a striped multi-column table with a styled header row and equal-width columns.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void AttachLinkHandler( TextMeshProUGUI label, Action&lt;string&gt; onLinkClick, Action onNonLinkClick = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Enables direct pointer clicking on TMP <code>&lt;link=&quot;Id&quot;&gt;</code> spans inside a WorldSpace <code>TextMeshProUGUI</code> label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (Image background, TextMeshProUGUI label) CreateStatusBadge( Transform parent, string text, ScreenVariant variant = ScreenVariant.Neutral, float height = 30f, float width = -1f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flat coloured status badge (e.g. <code>ONLINE</code>, <code>OFFLINE</code>, <code>PRESSURISING</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetStatusBadge(Image background, TextMeshProUGUI label, string text, ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates a status badge&#39;s text and colour in-place.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenGauge CreateGauge( Transform parent, float initialValue = 0f, ScreenVariant variant = ScreenVariant.Success, bool vertical = false, float thickness = 24f, string initialLabel = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a horizontal pill bar or vertical column gauge with an optional text readout overlay. Update the fill level via <code>ScreenGauge.SetValue</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (TextMeshProUGUI caption, TextMeshProUGUI value) CreateStatTile( Transform parent, string name, string captionText, string initialValue = &quot;-&quot;, TextAlignmentOptions alignment = TextAlignmentOptions.Left, float captionSize = 12f, float valueMinSize = 12f, float valueMaxSize = 19f, float captionHeight = 16f, float valueHeight = 26f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact vertical stat tile (muted caption above a bold auto-sizing value) suitable for horizontal stat strips on console displays.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateStatCard( Transform parent, string caption, string initialValue = &quot;-&quot;, float height = 42f, TextAlignmentOptions alignment = TextAlignmentOptions.Left )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact framed stat card (muted caption above a bold auto-sized value) suitable for tablet and compact terminal readouts.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateResultWell( Transform parent, string caption, string initialValue = &quot;-&quot;, float height = 52f, float fontSize = 12.5f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a dark <code>ScreenTheme.LcdBlack</code> result well with a muted uppercase caption above a word-wrapped bold readout label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject Card, TextMeshProUGUI Caption, TextMeshProUGUI Value) CreateLabeledStatCard( Transform parent, string caption, string initialValue = &quot;-&quot;, float height = 42f, TextAlignmentOptions alignment = TextAlignmentOptions.Left )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact framed stat card returning its root <code>GameObject</code>, caption label, and value label so callers can hide or relabel cards dynamically (e.g. species-specific views).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-gauge"><code>ScreenGauge</code></h2>
+				<p class="decl">public sealed class ScreenGauge : MonoBehaviour &middot; Stationeers.ScreenKit &middot; src/Widgets/ScreenGauge.cs</p>
+				<p>Handle for a horizontal or vertical pill gauge created by <code>ScreenDisplayBuilder.CreateGauge</code>. Updates fill level and colour in-place.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-gauge-members" class="table-wrapper">
+					<table>
+						<caption id="screen-gauge-members">ScreenGauge Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public Image Fill</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Fill graphic resized along the gauge axis.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public TextMeshProUGUI Label</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional text overlay inside the gauge track.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsVertical</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">When <code>true</code>, fills bottom-to-top; otherwise fills left-to-right.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetValue(float normalizedValue)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the gauge fill to a clamped 0-1 value, skipping layout writes when unchanged.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetValue(float normalizedValue, ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates both the gauge fill and colour variant in-place.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetVariant(ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the gauge fill colour to match <code>variant</code>, skipping writes when unchanged.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers ScreenKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

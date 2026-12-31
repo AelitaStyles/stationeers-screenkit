@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Overview | Stationeers ScreenKit</title>
+	<meta name="description" content="WorldSpace 3D screen, Console, Computer, Laptop, Tablet, and monochrome LCD UI toolkit for Stationeers mods, layered cleanly on top of stationeers-uikit with zero dependency on stationeers-modkit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers ScreenKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html" aria-current="page">Overview</a></li>
+					<li><a href="./core.html">Core</a></li>
+					<li><a href="./hosts.html">Hosts</a></li>
+					<li><a href="./inputs.html">Inputs</a></li>
+					<li><a href="./layout.html">Layout</a></li>
+					<li><a href="./widgets.html">Widgets</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#api-modules">API modules</a></li>
+				<li><a href="#usage">Usage</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Stationeers ScreenKit</h1>
+				<p class="lead">WorldSpace 3D screen, Console, Computer, Laptop, Tablet, and monochrome LCD UI toolkit for Stationeers mods, layered cleanly on top of <code>stationeers-uikit</code> with zero dependency on <code>stationeers-modkit</code>.</p>
+			</section>
+			<section>
+				<h2 id="api-modules">API modules</h2>
+				<div tabindex="0" role="region" aria-labelledby="modules-caption" class="table-wrapper">
+					<table>
+						<caption id="modules-caption">Public types in Stationeers ScreenKit</caption>
+						<thead><tr><th scope="col">Module</th><th scope="col">Type</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-aspect-classifier"><code>ScreenAspectClassifier</code></a></td>
+								<td data-label="Summary">Pure, engine-independent aspect-ratio classification helper for WorldSpace screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-aspect-layout"><code>ScreenAspectLayout</code></a></td>
+								<td data-label="Summary">Broad aspect-ratio bucket for WorldSpace console viewports (1x1/2x2/3x3 square, 2x1 wide, 1x2 tall).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-assets"><code>ScreenAssets</code></a></td>
+								<td data-label="Summary">Lazy-loaded flat procedural sprites for in-game Computer and Console screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-audio"><code>ScreenAudio</code></a></td>
+								<td data-label="Summary">Plays 3D positional, atmosphere-attenuated subtle vanilla UI sounds (<code>ClickLight</code>, <code>HoverLight</code>, <code>ClickMedium</code>, <code>SFX_UI_Checkbox</code>, <code>SFX_UI_CheckboxOff</code>) from in-world Console, Computer, Laptop, and Tablet UI controls via <code>AudioManager.PlayAudioClipsData</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-boot-overlay"><code>ScreenBootOverlay</code></a></td>
+								<td data-label="Summary">Compact BIOS/POST power-on overlay mounted inside a WorldSpace UIKit viewport. Plays a staggered monochrome self-test on cold power-up, blocking accidental clicks until the display finishes initialising.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-kit"><code>ScreenKit</code></a></td>
+								<td data-label="Summary">Unified session-reset and plugin-shutdown entry points for <code>Stationeers.ScreenKit</code> WorldSpace screen assets, hosts, focus state, and Harmony bridges.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-lod-bridge"><code>ScreenLodBridge</code></a></td>
+								<td data-label="Summary">Zero-dependency reflection bridge to <code>InteractiveScreenLod</code>&#39;s <code>ScreenLod.ScreenLodApi</code>. Resolves typed delegates once on first use and safely no-ops when Interactive Screen LOD is not installed.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-scale-mode"><code>ScreenScaleMode</code></a></td>
+								<td data-label="Summary">Controls how <code>ScreenViewportScaler</code> maps a physical WorldSpace screen to virtual UI units.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-style"><code>ScreenStyle</code></a></td>
+								<td data-label="Summary">Backdrop presets for in-game <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, and <code>Assets.Scripts.Objects.Electrical.Laptop</code> screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-theme"><code>ScreenTheme</code></a></td>
+								<td data-label="Summary">Flat, high-contrast colour palette and shared <code>ColorBlock</code> presets for in-game Computer, Console, and Laptop screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-variant"><code>ScreenVariant</code></a></td>
+								<td data-label="Summary">Colour styles for console action pads, terminal buttons, status badges, and gauges.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#screen-viewport-scaler"><code>ScreenViewportScaler</code></a></td>
+								<td data-label="Summary">Scales an inner screen viewport whenever its parent <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, or <code>Assets.Scripts.Objects.Electrical.Laptop</code> <code>Canvas</code> resizes it, including oversized or non-square screens from mods such as LargeConsoleMod and ModularConsolesReloaded.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./core.html">Core</a></td>
+								<td data-label="Type"><a href="./core.html#suppressed-screen-state"><code>SuppressedScreenState</code></a></td>
+								<td data-label="Summary">Captures and reversibly suppresses vanilla graphics, child <code>CanvasGroup</code>s, and descendant 3D <code>Renderer</code>s under a screen root so custom WorldSpace overlays can be toggled on and off cleanly at runtime without destroying vanilla UI hierarchies.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#circuitboard-screen-host"><code>CircuitboardScreenHost</code></a></td>
+								<td data-label="Summary">Reusable WorldSpace Console <code>Circuitboard</code> host base behaviour. Manages dual live/config <code>ScreenBuilder.Mount</code> viewports, vanilla screen stripping, thread-safe <code>Motherboard</code> lookup for off-thread IC10/sensor callbacks, camera visibility culling, and stale console error clearing.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#device-screen-host"><code>DeviceScreenHost</code></a></td>
+								<td data-label="Summary">Reusable WorldSpace UIKit screen host mounted flush onto an arbitrary device or structure&#39;s physical display surface (such as a printer monitor, appliance panel, or handheld tool screen). Manages <code>Canvas</code>, <code>CanvasScaler</code>, <code>GraphicRaycaster</code>, surface-normal pose resolution, and physical scaling.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#device-screen-input-hooks"><code>DeviceScreenInputHooks</code></a></td>
+								<td data-label="Summary">Opt-in Harmony hooks that route direct 3D crosshair and Alt free-cursor clicks (<code>MyGraphicsRaycaster</code>) and suppress build/deconstruct passive tooltips for active <code>DeviceScreenHost</code> screens mounted on non-<code>IComputer</code> structures.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#handheld-inspect-ik"><code>HandheldInspectIk</code></a></td>
+								<td data-label="Summary">Analytical 2-bone humanoid arm and head-nod IK solver for raising handheld screen devices (such as Tablets) smoothly into view in first-person and third-person / multiplayer views.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#handheld-inspect-state"><code>HandheldInspectState</code></a></td>
+								<td data-label="Summary">Shared inspect-zoom state for handheld devices (tablets, cartridges, and tools). Encapsulates crosshair hiding, edge-triggered multiplayer inspect callbacks, active-hand checks, and <code>HandheldInspectIk</code> blending.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#managed-circuitboard-host"><code>ManagedCircuitboardHost</code></a></td>
+								<td data-label="Summary">Opt-in <code>CircuitboardScreenHost</code> subclass whose <code>Circuitboard</code> lifecycle, mode toggling, custom <code>ThingSaveData</code> persistence, and thread-safe Console IC10 logic hooks are lazily patched by <code>ManagedCircuitboardHostPatches</code> on first use. Mods that do not subclass <code>ManagedCircuitboardHost</code> incur zero Harmony patches.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#monochrome-lcd-backlight"><code>MonochromeLcdBacklight</code></a></td>
+								<td data-label="Summary">Clones a device&#39;s LCD submesh material to drive a subtle sub-HDR backlight emission that keeps monochrome dark ink legible in shadows and darkness, restoring the original shared material on <code>Dispose</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#monochrome-lcd-builder"><code>MonochromeLcdBuilder</code></a></td>
+								<td data-label="Summary">Builder helpers for dark-ink-on-backlit-LCD WorldSpace displays (such as handheld tools, pipe/cable analysers, and small industrial status screens) mounted directly onto a device&#39;s own coloured LCD mesh face.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#monochrome-lcd-list-item"><code>MonochromeLcdListItem</code></a></td>
+								<td data-label="Summary">One selectable row displayed in <code>MonochromeLcdListView</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#monochrome-lcd-list-view"><code>MonochromeLcdListView</code></a></td>
+								<td data-label="Summary">Reusable scrollable, type-to-filter inverted-ink list for monochrome green WorldSpace LCDs.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#motherboard-screen-host"><code>MotherboardScreenHost</code></a></td>
+								<td data-label="Summary">Reusable lifecycle host for WorldSpace terminal screens mounted on a <code>Motherboard</code> inside a <code>Computer</code> or Laptop, handling vanilla-screen stripping, mounting, visibility polling, and teardown.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#screen-surface-mesh-resolver"><code>ScreenSurfaceMeshResolver</code></a></td>
+								<td data-label="Summary">Resolves flush <code>ScreenSurfacePose</code>s directly from mesh display submesh geometry.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#screen-surface-pose"><code>ScreenSurfacePose</code></a></td>
+								<td data-label="Summary">Resolved local-space mount pose and physical dimensions for a flush WorldSpace device screen.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#tablet-screen-host"><code>TabletScreenHost</code></a></td>
+								<td data-label="Summary">Helpers for hosting interactive WorldSpace UIKit screens inside handheld <code>Tablet</code> cartridges: screen creation, non-destructive hiding of cloned vanilla cartridge UI children, canvas sharpness setup, and Alt-click <code>GraphicRaycaster</code> toggling.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./hosts.html">Hosts</a></td>
+								<td data-label="Type"><a href="./hosts.html#visor-overlay-host"><code>VisorOverlayHost</code></a></td>
+								<td data-label="Summary">Reusable 3D first-person WorldSpace overlay host mounted inside <code>FirstPersonHelmetOverlay</code> on <code>FirstPersonHelmetOverlay.FirstPersonLayer</code>. Manages non-raycasted <code>Canvas</code> setup, camera FOV/aspect frustum scaling, and spring-damped head-turn rotational inertia for visor, glasses, and AR projections.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-button-builder"><code>ScreenButtonBuilder</code></a></td>
+								<td data-label="Summary">Builds 3D crosshair-friendly buttons, Wall Console action pads, terminal toggles, and Comms-style underline/block tab bars for in-game screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-form-helpers"><code>ScreenFormHelpers</code></a></td>
+								<td data-label="Summary">Compact form-field and status-banner helpers for WorldSpace terminal screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-inline-input"><code>ScreenInlineInput</code></a></td>
+								<td data-label="Summary">Diegetic WorldSpace text input (single-line or multi-line, with optional in-place Markdown) that captures keyboard typing directly on in-world Console, Computer, Laptop, or Tablet screens without opening a HUD modal window. Automatically drops focus when the player looks away (on stationary screens), steps out of range, right-clicks, clicks outside, or presses Escape (or Enter in single-line / Ctrl+Enter in multi-line mode).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-inline-input-options"><code>ScreenInlineInputOptions</code></a></td>
+								<td data-label="Summary">Options object for creating a WorldSpace <code>ScreenInlineInput</code> via <code>ScreenInputBuilder.CreateInlineInput(UnityEngine.Transform, ScreenInlineInputOptions)</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-inline-rename"><code>ScreenInlineRename</code></a></td>
+								<td data-label="Summary">Manages a WorldSpace title label that toggles in place into a <code>ScreenInlineInput</code> for diegetic renaming without 2D modal popups.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-input-builder"><code>ScreenInputBuilder</code></a></td>
+								<td data-label="Summary">Builds WorldSpace-safe selection and text-entry controls (dropdowns wired with <code>MyGraphicsRaycaster</code>, inline-capable prompt fields backed by <code>TextPromptModal</code> or <code>ScreenInlineInput</code>, and colour swatch strips).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./inputs.html">Inputs</a></td>
+								<td data-label="Type"><a href="./inputs.html#screen-stepper"><code>ScreenStepper</code></a></td>
+								<td data-label="Summary">Builds compact inline <code>[- / value / +]</code> stepper controls for WorldSpace screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-breadcrumb-bar"><code>ScreenBreadcrumbBar</code></a></td>
+								<td data-label="Summary">Sunken clickable path breadcrumb bar for WorldSpace workstation file browsers (matching Delightful Diegetics&#39; <code>FramedWell</code> address-bar standard).</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-builder"><code>ScreenBuilder</code></a></td>
+								<td data-label="Summary">Builds WorldSpace screen roots, headers, framed panels, and row/column layouts for <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, and <code>Assets.Scripts.Objects.Electrical.Laptop</code> devices.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-dialog-overlay"><code>ScreenDialogOverlay</code></a></td>
+								<td data-label="Summary">Diegetic WorldSpace in-screen dialog overlay hosted inside a Console, Computer, Laptop, or Tablet screen <code>RectTransform</code>. Renders text prompts and destructive confirmations directly on the 3D screen glass instead of opening out-of-universe HUD popup modals.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-dialog-overlay-confirm-request"><code>ScreenDialogOverlay.ConfirmRequest</code></a></td>
+								<td data-label="Summary">Declarative request options for <code>ShowConfirm(ConfirmRequest)</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-dialog-overlay-prompt-request"><code>ScreenDialogOverlay.PromptRequest</code></a></td>
+								<td data-label="Summary">Declarative request options for <code>ShowPrompt(PromptRequest)</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-empty-state"><code>ScreenEmptyState</code></a></td>
+								<td data-label="Summary">Reusable handle for a centred empty-state block created by <code>ScreenListBuilder.CreateEmptyStateHandle</code>, allowing in-place updates and visibility toggling without destroying and recreating GameObjects.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-kiosk-idle-view"><code>ScreenKioskIdleView</code></a></td>
+								<td data-label="Summary">Reusable kiosk idle screen with a full-surface tap target, dual animated pulse rings, centred badge slot, title, and &quot;TOUCH TO ACCESS&quot; prompt that adapts between stacked (1x1/1x2) and side-by-side (2x1 wide) console layouts.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-layout-builder"><code>ScreenLayoutBuilder</code></a></td>
+								<td data-label="Summary">Shared WorldSpace screen layout and composite widget helpers for in-game consoles, computers, and tablets.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-list-builder"><code>ScreenListBuilder</code></a></td>
+								<td data-label="Summary">Builds sunken vertical scroll lists with page-proportional <code>▲</code> / <code>▼</code> crosshair step buttons and selectable high-contrast list rows for in-game screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-menu-bar"><code>ScreenMenuBar</code></a></td>
+								<td data-label="Summary">Classic workstation dropdown menu bar (<code>File</code>, <code>Edit</code>, <code>View</code>, etc.) for 3D WorldSpace <code>ScreenStyle.Terminal</code> screens. Popups mount inside the screen&#39;s top-level overlay container so they render above sibling content and share the host <code>MyGraphicsRaycaster</code> without spawning extra canvases.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-menu-item"><code>ScreenMenuItem</code></a></td>
+								<td data-label="Summary">Single command or divider entry inside a <code>ScreenMenuBar</code> dropdown menu.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-overlay-helper"><code>ScreenOverlayHelper</code></a></td>
+								<td data-label="Summary">Shared full-viewport click-catcher / dimmed scrim builder for WorldSpace overlays, popups, and dialogs.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./layout.html">Layout</a></td>
+								<td data-label="Type"><a href="./layout.html#screen-tab-bar"><code>ScreenTabBar</code></a></td>
+								<td data-label="Summary">Compact horizontal tab strip for WorldSpace terminal screens, highlighting the active tab with <code>ScreenVariant.Light</code> and toggling optional bound content panels automatically.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./widgets.html">Widgets</a></td>
+								<td data-label="Type"><a href="./widgets.html#screen-device-nav-row"><code>ScreenDeviceNavRow</code></a></td>
+								<td data-label="Summary">Reusable console navigation row (<code>&lt; Title (1/N) &gt;</code>) with auto-sizing ellipsis title and automatic single-item arrow hiding.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./widgets.html">Widgets</a></td>
+								<td data-label="Type"><a href="./widgets.html#screen-display-builder"><code>ScreenDisplayBuilder</code></a></td>
+								<td data-label="Summary">Builds display widgets (readouts, metric rows, status badges, and gauges) that can be updated in-place on in-game Consoles, Computers, and Laptops.</td>
+							</tr>
+							<tr>
+								<td data-label="Module"><a href="./widgets.html">Widgets</a></td>
+								<td data-label="Type"><a href="./widgets.html#screen-gauge"><code>ScreenGauge</code></a></td>
+								<td data-label="Summary">Handle for a horizontal or vertical pill gauge created by <code>ScreenDisplayBuilder.CreateGauge</code>. Updates fill level and colour in-place.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="usage">Usage</h2>
+				<p>Import both <code>StationeersUiKit.props</code> and <code>StationeersScreenKit.props</code> in your mod <code>.csproj</code>:</p>
+<pre><code>&lt;Import Project=&quot;../stationeers-uikit/StationeersUiKit.props&quot; /&gt;
+&lt;Import Project=&quot;../stationeers-screenkit/StationeersScreenKit.props&quot; /&gt;
+</code></pre>
+				<p>Call <code>ScreenKit.ResetSession()</code> on <code>Prefab.Clear</code> / <code>WorldManager.ClearWorld</code> and <code>ScreenKit.Shutdown()</code> on plugin <code>OnDestroy</code>.</p>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers ScreenKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

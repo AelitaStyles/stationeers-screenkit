@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright (c) 2026 Aelita Styles
+  SPDX-License-Identifier: MIT
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TestKitUnityCore>true</TestKitUnityCore>
+	</PropertyGroup>
+
+	<Import Project="../../stationeers-testkit/StationeersTestKit.props" />
+
+	<ItemGroup>
+		<Compile Include="../../stationeers-uikit/src/Core/UiMediaLayout.cs" Link="Source/UiKit/UiMediaLayout.cs" />
+		<Compile Include="../src/Core/ScreenAspectLayout.cs" Link="Source/ScreenAspectLayout.cs" />
+		<Compile Include="../src/Core/ComputerApertureSpecs.cs" Link="Source/ComputerApertureSpecs.cs" />
+	</ItemGroup>
+</Project>

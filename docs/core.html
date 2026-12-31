@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Core | Stationeers ScreenKit</title>
+	<meta name="description" content="API reference for Core in Stationeers ScreenKit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers ScreenKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./core.html" aria-current="page">Core</a></li>
+					<li><a href="./hosts.html">Hosts</a></li>
+					<li><a href="./inputs.html">Inputs</a></li>
+					<li><a href="./layout.html">Layout</a></li>
+					<li><a href="./widgets.html">Widgets</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#screen-aspect-classifier">ScreenAspectClassifier</a></li>
+				<li><a href="#screen-aspect-layout">ScreenAspectLayout</a></li>
+				<li><a href="#screen-assets">ScreenAssets</a></li>
+				<li><a href="#screen-audio">ScreenAudio</a></li>
+				<li><a href="#screen-boot-overlay">ScreenBootOverlay</a></li>
+				<li><a href="#screen-kit">ScreenKit</a></li>
+				<li><a href="#screen-lod-bridge">ScreenLodBridge</a></li>
+				<li><a href="#screen-scale-mode">ScreenScaleMode</a></li>
+				<li><a href="#screen-style">ScreenStyle</a></li>
+				<li><a href="#screen-theme">ScreenTheme</a></li>
+				<li><a href="#screen-variant">ScreenVariant</a></li>
+				<li><a href="#screen-viewport-scaler">ScreenViewportScaler</a></li>
+				<li><a href="#suppressed-screen-state">SuppressedScreenState</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Core</h1>
+				<p class="lead">Public API types in Core (13 types).</p>
+			</section>
+			<section>
+				<h2 id="screen-aspect-classifier"><code>ScreenAspectClassifier</code></h2>
+				<p class="decl">public static class ScreenAspectClassifier &middot; Stationeers.ScreenKit &middot; src/Core/ScreenAspectLayout.cs</p>
+				<p>Pure, engine-independent aspect-ratio classification helper for WorldSpace screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-aspect-classifier-members" class="table-wrapper">
+					<table>
+						<caption id="screen-aspect-classifier-members">ScreenAspectClassifier Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenAspectLayout Classify(float width, float height)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Classifies a virtual viewport width and height into Square, Wide (2x1), or Tall (1x2).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (float x, float y, float w, float h) ComputeCoverUv(float viewAspect, float texAspect)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Computes a normalised UV rectangle that fills the viewport completely (Cover scaling) without distortion or letterbox bars, cropping excess width or height symmetrically.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-aspect-layout"><code>ScreenAspectLayout</code></h2>
+				<p class="decl">public enum ScreenAspectLayout &middot; Stationeers.ScreenKit &middot; src/Core/ScreenAspectLayout.cs</p>
+				<p>Broad aspect-ratio bucket for WorldSpace console viewports (1x1/2x2/3x3 square, 2x1 wide, 1x2 tall).</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-aspect-layout-members" class="table-wrapper">
+					<table>
+						<caption id="screen-aspect-layout-members">ScreenAspectLayout Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>Square</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Square or near-square viewport (aspect ratio between 0.74 and 1.35).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Wide</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Wide landscape viewport such as a 2x1 console (aspect ratio &gt;= 1.35).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Tall</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Tall portrait viewport such as a 1x2 console (aspect ratio &lt;= 0.74).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-assets"><code>ScreenAssets</code></h2>
+				<p class="decl">public static class ScreenAssets &middot; Stationeers.ScreenKit &middot; src/Core/ScreenAssets.cs</p>
+				<p>Lazy-loaded flat procedural sprites for in-game Computer and Console screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-assets-members" class="table-wrapper">
+					<table>
+						<caption id="screen-assets-members">ScreenAssets Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite FlatFill</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Sharp 2 px-radius white fill sprite for terminal buttons, tabs, and rows.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite FramedPanel</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced dark panel sprite with a crisp 2 px steel border (Comms Terminal style).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite FramedWell</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced sunken well sprite with a 1 px steel border for lists and prompt fields.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite FocusBorder</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced hollow 2 px border ring sprite for focused inline screen inputs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite DropdownPopup</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced dark floating popup sprite with a 1 px steel border for WorldSpace dropdowns.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite PadFill</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced 8 px-radius white fill sprite for chunky Wall Console action pads.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite RoundedSurface</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced white fill sprite with generous rounded corners for full-face Console displays.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite PillFill</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">9-sliced pill sprite for horizontal and vertical gauge bars.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ChevronUp</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Upward triangle icon for step-scroll buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ChevronDown</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Downward triangle icon for dropdowns and step-scroll buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ChevronLeft</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Left-pointing triangle icon for navigation back buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ChevronRight</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Right-pointing triangle icon for navigation forward buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite Home</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">House silhouette icon for Home navigation buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ClearCross</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Diagonal cross icon for clear buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite SettingsGear</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Gear icon for settings and style buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite TrashCan</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Trash-can icon for delete buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite Folder</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Folder silhouette icon for directory listings.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite Document</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Document/script page icon with a folded corner and text lines.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite ArrowUp</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Upward arrow icon for parent-directory navigation.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite HistoryClock</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Clock-face icon for backups and timestamped history entries.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite CircleFill</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Anti-aliased solid white circle sprite for badges and status dots.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite CircleRing</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Anti-aliased hollow white circle ring sprite for pulsing pings and map markers.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Sprite RadialGlow</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Soft feathered radial white glow sprite for subtle icon backlights.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Material MatteLcdMaterial</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Shared PBR transparent matte LCD glass material rendered in front of WorldSpace console screens so scene lighting and reflections produce a soft anti-glare sheen over the UI.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void EnsureLoaded()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Generates all screen sprites if they have not been created yet. Called automatically on first access to any property.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Reset()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Destroys all procedurally generated screen sprites, textures, and the shared matte LCD material.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-audio"><code>ScreenAudio</code></h2>
+				<p class="decl">public static class ScreenAudio &middot; Stationeers.ScreenKit &middot; src/Core/ScreenAudio.cs</p>
+				<p>Plays 3D positional, atmosphere-attenuated subtle vanilla UI sounds (<code>ClickLight</code>, <code>HoverLight</code>, <code>ClickMedium</code>, <code>SFX_UI_Checkbox</code>, <code>SFX_UI_CheckboxOff</code>) from in-world Console, Computer, Laptop, and Tablet UI controls via <code>AudioManager.PlayAudioClipsData</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-audio-members" class="table-wrapper">
+					<table>
+						<caption id="screen-audio-members">ScreenAudio Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void Attach(GameObject target, bool playClick = true, bool playHover = true)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Attaches diegetic 3D hover and click audio feedback to an interactive WorldSpace control. Safe to call on headless servers (no-op when <code>UiPrimitives.IsHeadless</code> is <code>true</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void PlayClick(Transform source, float volume = 0.85f, float pitch = 1f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Plays a subtle Stationpedia-style light click from <code>source</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void PlayHover(Transform source, float volume = 0.75f, float pitch = 1f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Plays a subtle Stationpedia-style light hover tick from <code>source</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void PlayFocus(Transform source)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Plays a crisp, subtle tick when a diegetic input acquires focus.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void PlaySubmit(Transform source)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Plays a clean confirmation click when a diegetic input is explicitly submitted.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void PlayBlur(Transform source)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Plays a soft release tick when a diegetic input drops focus (suppressed if a button click just fired).</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-boot-overlay"><code>ScreenBootOverlay</code></h2>
+				<p class="decl">public sealed class ScreenBootOverlay : MonoBehaviour &middot; Stationeers.ScreenKit &middot; src/Core/ScreenBootOverlay.cs</p>
+				<p>Compact BIOS/POST power-on overlay mounted inside a WorldSpace UIKit viewport. Plays a staggered monochrome self-test on cold power-up, blocking accidental clicks until the display finishes initialising.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-boot-overlay-members" class="table-wrapper">
+					<table>
+						<caption id="screen-boot-overlay-members">ScreenBootOverlay Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool IsPlaying</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether the boot overlay is currently playing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenBootOverlay Attach(RectTransform viewport, Vector2? bezelInset = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a <code>ScreenBootOverlay</code> covering <code>viewport</code> inside its bezel inset.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Play(string deviceName, string busName = &quot;DATA BUS&quot;, float duration = DefaultDuration)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Starts the BIOS boot screen for <code>deviceName</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Cancel()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Immediately stops and hides the boot overlay.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-kit"><code>ScreenKit</code></h2>
+				<p class="decl">public static class ScreenKit &middot; Stationeers.ScreenKit &middot; src/Core/ScreenKit.cs</p>
+				<p>Unified session-reset and plugin-shutdown entry points for <code>Stationeers.ScreenKit</code> WorldSpace screen assets, hosts, focus state, and Harmony bridges.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-kit-members" class="table-wrapper">
+					<table>
+						<caption id="screen-kit-members">ScreenKit Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void ResetSession()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Resets active inline input focus, circuitboard/device host caches, and cached procedural screen sprites on world unload or prefab reload.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Shutdown()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Performs a full session reset and detaches all static ScreenKit Harmony hooks and LOD bridges on plugin shutdown.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-lod-bridge"><code>ScreenLodBridge</code></h2>
+				<p class="decl">public static class ScreenLodBridge &middot; Stationeers.ScreenKit &middot; src/Core/ScreenLodBridge.cs</p>
+				<p>Zero-dependency reflection bridge to <code>InteractiveScreenLod</code>&#39;s <code>ScreenLod.ScreenLodApi</code>. Resolves typed delegates once on first use and safely no-ops when Interactive Screen LOD is not installed.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-lod-bridge-members" class="table-wrapper">
+					<table>
+						<caption id="screen-lod-bridge-members">ScreenLodBridge Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public const int ProfileConsole = 0</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Standard console distances (5 m / 14 m / 36 m / 64 m) and 256 px proxy.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public const int ProfileSmallDevice = 1</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Compact machine/appliance monitor (5 m / 12 m / 30 m / 54 m) and 256 px proxy.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public const int ProfileHandheld = 2</code></td>
+								<td data-label="Kind">Constant</td>
+								<td data-label="Summary">Handheld tool display (6 m / 14 m / 20 m) and 128 px proxy; pinned live while held.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Reset()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears cached reflection delegates and unsubscribes from <code>AppDomain.AssemblyLoad</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsActive</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> when <code>InteractiveScreenLod</code> is installed, non-headless, and currently enabled in configuration.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool RegisterCustomScreen( Thing owner, GameObject screenObject, GraphicRaycaster raycaster, int profileKind = ProfileSmallDevice, bool eventDriven = false, Func&lt;bool&gt; canRender = null, Func&lt;bool&gt; isPinnedLive = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Registers a custom WorldSpace screen with Interactive Screen LOD if available. Returns <code>true</code> when registration succeeded; returns <code>false</code> when Screen LOD is absent or rejected the screen.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void Unregister(Thing owner)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Unregisters <code>owner</code> from Interactive Screen LOD if available. Uses reference equality so already-destroyed Unity <code>Thing</code> instances are still evicted.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void NotifyDirty(Thing owner)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Marks <code>owner</code>&#39;s screen dirty so Interactive Screen LOD refreshes its visibility and proxy snapshot.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetCaptureRect(Thing owner, RectTransform captureRect)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Overrides the <code>RectTransform</code> used by Interactive Screen LOD to frame and place distant snapshot proxies for <code>owner</code> (e.g. when aperture-fitted wider than the vanilla Canvas). Pass <code>null</code> to revert to the host screen&#39;s default Canvas rect. Safely no-ops on older Screen LOD builds.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-scale-mode"><code>ScreenScaleMode</code></h2>
+				<p class="decl">public enum ScreenScaleMode &middot; Stationeers.ScreenKit &middot; src/Core/ScreenViewportScaler.cs</p>
+				<p>Controls how <code>ScreenViewportScaler</code> maps a physical WorldSpace screen to virtual UI units.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-scale-mode-members" class="table-wrapper">
+					<table>
+						<caption id="screen-scale-mode-members">ScreenScaleMode Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>FitReference</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Normalises the shorter screen axis to <code>ScreenViewportScaler.ReferenceSize</code>. Oversized consoles magnify the same layout for long-range legibility.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>PhysicalDensity</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Scales virtual size from physical world size (<code>ScreenViewportScaler.PixelsPerMeter</code>), floored at <code>ScreenViewportScaler.ReferenceSize</code> so small screens stay readable while larger screens (such as 2&#215;2 or 3&#215;3 LargeConsoleMod displays) get more layout space.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-style"><code>ScreenStyle</code></h2>
+				<p class="decl">public enum ScreenStyle &middot; Stationeers.ScreenKit &middot; src/Core/ScreenTheme.cs</p>
+				<p>Backdrop presets for in-game <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, and <code>Assets.Scripts.Objects.Electrical.Laptop</code> screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-style-members" class="table-wrapper">
+					<table>
+						<caption id="screen-style-members">ScreenStyle Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>Terminal</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Matte dark charcoal backdrop matching Comms Terminal.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Console</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Transparent backdrop that lets the host Wall Console&#39;s lit glass show through.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-theme"><code>ScreenTheme</code></h2>
+				<p class="decl">public static class ScreenTheme &middot; Stationeers.ScreenKit &middot; src/Core/ScreenTheme.cs</p>
+				<p>Flat, high-contrast colour palette and shared <code>ColorBlock</code> presets for in-game Computer, Console, and Laptop screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-theme-members" class="table-wrapper">
+					<table>
+						<caption id="screen-theme-members">ScreenTheme Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Vector2 DefaultBezelInset = new(6f, 1f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Default symmetric inset between a WorldSpace viewport edge and its rounded screen bezel surface.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TerminalBackdrop = UiTheme.Rgb(26, 26, 28)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Matte dark charcoal backdrop for Computer terminal screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color ConsoleBackdrop</code></td>
+								<td data-label="Kind">Field</td>
+								<td data-label="Summary">Transparent backdrop for live Wall Console displays so the host Console&#39;s real glass shows through.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color LcdBlack = UiTheme.Rgb(16, 16, 17)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Subtle backlit neutral charcoal surface for active LCD-style Console displays.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color LcdInk = UiTheme.Rgb(6, 14, 5)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Dark ink colour for backlit monochrome green LCD displays (Labeller, Analysers).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color LcdInkMuted = UiTheme.Rgb(24, 62, 16)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Opaque secondary ink colour for backlit monochrome green LCD captions and dividers (avoids HDR backlight bleed).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color LcdInkTrack = new(0.05f, 0.14f, 0.04f, 0.32f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Faint ghost-segment / bar-track ink colour for backlit monochrome green LCDs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color LcdBacklightGreen = UiTheme.Rgb(155, 255, 115)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Bright lit green LCD colour for inverted monochrome selection glyphs.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color PanelFill = UiTheme.Rgb(62, 64, 68)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Comms-style framed panel fill colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color PanelBorder = UiTheme.Rgb(158, 162, 168)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Crisp 2 px steel-grey border used on framed terminal panels and dividers.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color WellFill = UiTheme.Rgb(38, 39, 41)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Sunken list, gauge track, and prompt field background colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color DropdownPopupFill = UiTheme.Rgb(24, 24, 26)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Floating dropdown popup background colour on WorldSpace screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color GaugeTrack = UiTheme.Rgb(18, 19, 22)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Gauge track colour, darker than <code>WellFill</code> so an empty gauge is visible inside a well.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color ScrollbarTrack = UiTheme.Rgb(24, 25, 28)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Flat vertical scrollbar track colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color RowFill = UiTheme.Rgb(54, 56, 62)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Unselected list row background colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color RowHoverFill = UiTheme.Rgb(76, 80, 88)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Hovered list row background colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TabActiveFill = UiTheme.Rgb(158, 162, 168)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Active block-tab fill colour matching Comms Terminal.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TabHoverFill = UiTheme.Rgb(52, 54, 60)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Hovered inactive tab fill colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TextPrimary = UiTheme.Rgb(242, 244, 247)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Primary bright foreground text colour.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TextMuted = UiTheme.Rgb(148, 152, 160)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Muted secondary text colour for console titles, timestamps, and field labels.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color TextDark</code></td>
+								<td data-label="Kind">Field</td>
+								<td data-label="Summary">High-contrast dark text used on bright light, steel, and amber surfaces.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantNeutral = UiTheme.Rgb(78, 81, 88)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Muted slate fill for <code>ScreenVariant.Neutral</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantAccent</code></td>
+								<td data-label="Kind">Field</td>
+								<td data-label="Summary">Stationeers Orange fill for <code>ScreenVariant.Accent</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantLight = UiTheme.Rgb(238, 240, 244)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">High-visibility off-white fill for <code>ScreenVariant.Light</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantInfo = UiTheme.Rgb(16, 82, 142)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Stationeers steel-blue fill for <code>ScreenVariant.Info</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantSuccess = UiTheme.Rgb(26, 152, 36)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Industrial green fill for <code>ScreenVariant.Success</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantWarning = UiTheme.Rgb(226, 154, 20)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Industrial amber fill for <code>ScreenVariant.Warning</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color VariantDanger = UiTheme.Rgb(204, 38, 38)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Alert crimson fill for <code>ScreenVariant.Danger</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly Color SwatchBorder = UiTheme.Rgb(38, 43, 54)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Unselected colour swatch outer border colour on WorldSpace screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly ColorBlock RowColors = UiTheme.CreateColorBlock( normal: RowFill, highlighted: RowHoverFill, pressed: PanelBorder, disabled: UiTheme.WithAlpha(RowFill, 0.40f) )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">State colours for unselected list rows and terminal toggle rows.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly ColorBlock WellControlColors = UiTheme.CreateColorBlock( normal: Color.white, highlighted: new(1.22f, 1.22f, 1.28f, 1f), pressed: new(0.85f, 0.85f, 0.90f, 1f), disabled: new(1f, 1f, 1f, 0.40f) )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Tint multipliers for framed sunken controls (dropdown triggers and input prompts).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static readonly ColorBlock ScrollbarHandleColors = UiTheme.CreateColorBlock( normal: PanelBorder, highlighted: Color.white, pressed: UiTheme.AccentOrange, disabled: UiTheme.WithAlpha(PanelBorder, 0.35f) )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">State colours for flat vertical scrollbar thumbs on in-game screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Color GetBackdrop(ScreenStyle style)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns the screen backdrop colour for the given <code>style</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Color GetContrastTextColor(Color background)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns high-contrast ink (<code>TextDark</code> on bright backgrounds, <code>Color.white</code> on dark) for text or monochrome icons placed over user-chosen colours.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (Color fill, Color text) GetVariantColors(ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns the matched background fill and foreground text colours for <code>variant</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ColorBlock TabColors(bool active)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns state colours for a Comms-style tab in its active or inactive state.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ColorBlock InteractiveColors(ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Builds a snappy flat <code>ColorBlock</code> for interactive pads and buttons of the given <code>variant</code>.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-variant"><code>ScreenVariant</code></h2>
+				<p class="decl">public enum ScreenVariant &middot; Stationeers.ScreenKit &middot; src/Core/ScreenTheme.cs</p>
+				<p>Colour styles for console action pads, terminal buttons, status badges, and gauges.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-variant-members" class="table-wrapper">
+					<table>
+						<caption id="screen-variant-members">ScreenVariant Values</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>Neutral</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Muted dark-slate fill.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Accent</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Stationeers Orange accent fill for primary call-to-action buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Light</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Bright off-white fill with dark text for high-visibility console buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Info</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Stationeers steel-blue fill for info or active-link states.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Success</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Green fill for powered, ready, or linked states.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Warning</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Amber fill for caution or cycling states.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>Danger</code></td>
+								<td data-label="Kind">Value</td>
+								<td data-label="Summary">Red fill for error, locked, or alert states.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-viewport-scaler"><code>ScreenViewportScaler</code></h2>
+				<p class="decl">public sealed class ScreenViewportScaler : UIBehaviour &middot; Stationeers.ScreenKit &middot; src/Core/ScreenViewportScaler.cs</p>
+				<p>Scales an inner screen viewport whenever its parent <code>Assets.Scripts.Objects.Electrical.Computer</code>, <code>Assets.Scripts.Objects.Electrical.Console</code>, or <code>Assets.Scripts.Objects.Electrical.Laptop</code> <code>Canvas</code> resizes it, including oversized or non-square screens from mods such as LargeConsoleMod and ModularConsolesReloaded.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-viewport-scaler-members" class="table-wrapper">
+					<table>
+						<caption id="screen-viewport-scaler-members">ScreenViewportScaler Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public RectTransform Viewport</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Inner layout root whose size and uniform scale are managed by this component.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ScreenScaleMode ScaleMode</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Scaling strategy used to compute the virtual viewport dimensions.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float ReferenceSize</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Virtual size in UI units for the shorter screen axis in <code>ScreenScaleMode.FitReference</code>, and the minimum floor for the shorter axis in <code>ScreenScaleMode.PhysicalDensity</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float PixelsPerMeter</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Target virtual UI units per world metre when <code>ScaleMode</code> is <code>ScreenScaleMode.PhysicalDensity</code>. Calibrated so a vanilla 1&#215;1 Console (~0.47 m) maps to ~400&#215;400 while a 3&#215;3 LargeConsoleMod maps to ~1200&#215;1200.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Vector2 VirtualSize { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Current virtual <code>(width, height)</code> of <code>Viewport</code> in UI units.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Vector2 PhysicalSizeMeters { get; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Measured physical <code>(width, height)</code> of the host screen in world metres.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public event Action&lt;Vector2&gt; OnViewportResized</code></td>
+								<td data-label="Kind">Event</td>
+								<td data-label="Summary">Invoked with the updated virtual <code>(width, height)</code> whenever the viewport scale changes, allowing screens to adapt layouts for wide, portrait, or large multi-tile consoles.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenAspectLayout ClassifyAspect(float width, float height)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Classifies a virtual viewport width and height into Square, Wide (2x1), or Tall (1x2).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenAspectLayout ClassifyAspect(Vector2 virtualSize)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Classifies a virtual viewport size into Square, Wide (2x1), or Tall (1x2).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnEnable()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnTransformParentChanged()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnRectTransformDimensionsChange()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnDestroy()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void RefreshBezelSurfaces()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates physical bezel margins, concentric corner radii, and glass overlays for all <code>ScreenBezelSurface</code> elements inside <code>Viewport</code> across 1&#215;1, 2&#215;2, and 3&#215;3 consoles.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="suppressed-screen-state"><code>SuppressedScreenState</code></h2>
+				<p class="decl">public sealed class SuppressedScreenState &middot; Stationeers.ScreenKit &middot; src/Core/SuppressedScreenState.cs</p>
+				<p>Captures and reversibly suppresses vanilla graphics, child <code>CanvasGroup</code>s, and descendant 3D <code>Renderer</code>s under a screen root so custom WorldSpace overlays can be toggled on and off cleanly at runtime without destroying vanilla UI hierarchies.</p>
+				<div tabindex="0" role="region" aria-labelledby="suppressed-screen-state-members" class="table-wrapper">
+					<table>
+						<caption id="suppressed-screen-state-members">SuppressedScreenState Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static SuppressedScreenState CaptureAndSuppress(GameObject vanillaRoot, params string[] excludeChildNames)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Captures the root <code>Graphic</code> (if enabled), all direct children of <code>vanillaRoot</code> whose names are not in <code>excludeChildNames</code>, and all descendant <code>Renderer</code>s, then hides them immediately.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static SuppressedScreenState CaptureChildrenAndSuppress( IReadOnlyList&lt;Transform&gt; targets, params string[] excludeChildNames )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Captures an explicit list of vanilla child transforms (ignoring any whose name matches <code>excludeChildNames</code>) and their descendant <code>Renderer</code>s, then hides them.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Suppress()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Hides all captured vanilla visuals and disables their raycasts.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Restore()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Restores all captured vanilla visuals, canvas groups, and renderer flags.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers ScreenKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>

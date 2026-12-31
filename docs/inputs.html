@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Inputs | Stationeers ScreenKit</title>
+	<meta name="description" content="API reference for Inputs in Stationeers ScreenKit.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers ScreenKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html">Overview</a></li>
+					<li><a href="./core.html">Core</a></li>
+					<li><a href="./hosts.html">Hosts</a></li>
+					<li><a href="./inputs.html" aria-current="page">Inputs</a></li>
+					<li><a href="./layout.html">Layout</a></li>
+					<li><a href="./widgets.html">Widgets</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#screen-button-builder">ScreenButtonBuilder</a></li>
+				<li><a href="#screen-form-helpers">ScreenFormHelpers</a></li>
+				<li><a href="#screen-inline-input">ScreenInlineInput</a></li>
+				<li><a href="#screen-inline-input-options">ScreenInlineInputOptions</a></li>
+				<li><a href="#screen-inline-rename">ScreenInlineRename</a></li>
+				<li><a href="#screen-input-builder">ScreenInputBuilder</a></li>
+				<li><a href="#screen-stepper">ScreenStepper</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Inputs</h1>
+				<p class="lead">Public API types in Inputs (7 types).</p>
+			</section>
+			<section>
+				<h2 id="screen-button-builder"><code>ScreenButtonBuilder</code></h2>
+				<p class="decl">public static class ScreenButtonBuilder &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenButtonBuilder.cs</p>
+				<p>Builds 3D crosshair-friendly buttons, Wall Console action pads, terminal toggles, and Comms-style underline/block tab bars for in-game screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-button-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-button-builder-members">ScreenButtonBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static Button Create( Transform parent, string text, Action onClick, float height = 34f, float width = -1f, ScreenVariant variant = ScreenVariant.Neutral )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flat terminal button for Computer and Console screens.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetLabel(Button button, string text)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the title text on a screen button created by <code>Create</code> or <code>CreateIconLabelButton</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetVariant(Button button, ScreenVariant variant)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the colour variant and label/icon colour of a screen button created by <code>Create</code>, <code>CreateIconButton</code>, or <code>CreateIconLabelButton</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateActionPad( Transform parent, string title, Action onClick, ScreenVariant variant = ScreenVariant.Light, string subtitle = null, float height = -1f, float width = -1f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a large Wall Console button for fast crosshair clicking. Pass <code>subtitle</code> for a two-line card (<code>Label</code> / Value ), or leave <code>height</code> &lt;= 0 to fill the console face.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetActionPadState(Button pad, ScreenVariant variant, string title = null, string subtitle = null)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates an action pad&#39;s colour variant and optional title/subtitle text in-place.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Toggle CreateToggle( Transform parent, string label, bool initialValue, Action&lt;bool&gt; onChanged, float height = 34f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flat terminal toggle row with a labelled state pill (<code>ON</code> / <code>OFF</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetToggleState(Toggle toggle, bool isOn)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates a screen toggle&#39;s state and <code>ON</code> / <code>OFF</code> status badge without firing <code>Toggle.onValueChanged</code> (safe for applying network state updates).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateCompactButton( Transform parent, string text, Action onClick, float width = -1f, float height = 22f, float fontSize = 11f, ScreenVariant variant = ScreenVariant.Neutral, bool flexWidth = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact flat terminal button suitable for tablet toolbars, tabs, and unit toggles.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateIconLabelButton( Transform parent, string text, Sprite iconSprite, Action onClick, float width = -1f, float height = 24f, float fontSize = 11f, ScreenVariant variant = ScreenVariant.Neutral, float iconSize = -1f, bool flexWidth = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact flat terminal button with a left-aligned monochrome icon beside its label.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetSegmentedActive(Button button, bool active)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates a segmented filter/tab button&#39;s active visual state.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateTabBar(Transform parent, string name = &quot;TabBar&quot;, float height = 30f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a Comms-style horizontal tab strip (can be placed directly inside a header row or panel).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateTab(Transform tabBar, string label, Action onClick, float width = 112f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a Comms-style tab button (2 px steel underline when inactive, solid steel block when active).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetTabActive(Button tabButton, bool active)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Toggles a Comms-style tab between its active steel-block state and inactive underlined state.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Button CreateIconButton( Transform parent, string name, Sprite iconSprite, Action onClick, float size = 38f, ScreenVariant variant = ScreenVariant.Neutral, float iconPadding = -1f, float iconSize = -1f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a square icon button for WorldSpace screens (e.g. settings, clear, or step-scroll buttons). Pass <code>iconSize</code> &gt; 0 to centre a fixed-size glyph inside flexible grid buttons.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetIcon(Button iconButton, Sprite iconSprite)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the icon sprite on an icon button created by <code>CreateIconButton</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateStepperRow( Transform parent, string title, string initialValue, Action&lt;int&gt; onStep, float height = 30f, float buttonWidth = 34f, float spacing = 6f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a labelled <code>&lt; Value &gt;</code> stepper row for WorldSpace console and fabricator screens. Returns the centred value label for live updates.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static Toggle CreateCheckbox( Transform parent, string label, bool initialValue, Action&lt;bool&gt; onChanged, float width = 76f, float height = 24f, float fontSize = 11f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a compact inline checkbox (sunken square tick-box with <code>UiAssets.Checkmark</code> beside a label) for WorldSpace terminal toolbars.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-form-helpers"><code>ScreenFormHelpers</code></h2>
+				<p class="decl">public static class ScreenFormHelpers &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenFormHelpers.cs</p>
+				<p>Compact form-field and status-banner helpers for WorldSpace terminal screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-form-helpers-members" class="table-wrapper">
+					<table>
+						<caption id="screen-form-helpers-members">ScreenFormHelpers Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static void StripClonedVanillaScreens(Motherboard board)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Destroys cloned vanilla screen child objects on <code>board</code> before mounting a custom UIKit screen.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static GameObject CreateSpacer(Transform parent, string name = &quot;Spacer&quot;)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a flexible spacer element that pushes subsequent layout items to the bottom or right.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TextMeshProUGUI CreateStatusBanner(Transform parent, float height = 16f, float fontSize = 12f)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a single-line hidden status/error banner label inside <code>parent</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void ShowStatus(TextMeshProUGUI label, string text, Color color)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates and displays a status banner label with <code>text</code> and <code>color</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenInlineInput CreateLabeledInlineInput( Transform parent, string labelText, string placeholder, int maxLength, Action onSubmit, float labelHeight = 16f, float labelFontSize = 11f, float inputHeight = 32f, float inputFontSize = 14f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a muted field header label paired with an inline WorldSpace text input.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenInlineInput CreateHorizontalField( Transform parent, string labelText, string initialValue, Func&lt;bool&gt; focusValidator = null, Action&lt;string&gt; onSubmitted = null, float labelWidth = 60f, float rowHeight = 24f, float inputHeight = 23f, float fontSize = 12f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a single-row key-value field with a fixed-width muted label beside a flexible inline text input.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-inline-input"><code>ScreenInlineInput</code></h2>
+				<p class="decl">public sealed partial class ScreenInlineInput : ModalWindowBase, IPointerDownHandler, IDragHandler, IScrollHandler &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenInlineInput.cs, src/Inputs/ScreenInlineInput.Editing.cs</p>
+				<p>Diegetic WorldSpace text input (single-line or multi-line, with optional in-place Markdown) that captures keyboard typing directly on in-world Console, Computer, Laptop, or Tablet screens without opening a HUD modal window. Automatically drops focus when the player looks away (on stationary screens), steps out of range, right-clicks, clicks outside, or presses Escape (or Enter in single-line / Ctrl+Enter in multi-line mode).</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-inline-input-members" class="table-wrapper">
+					<table>
+						<caption id="screen-inline-input-members">ScreenInlineInput Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public bool MultiLine { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether this field accepts multiple wrapped lines (Enter inserts newlines; Ctrl+Enter submits).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Markdown { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether live in-place Markdown formatting (<code>UiTextFormatter.FormatMarkdownInPlace</code>) is rendered while editing. Implies <code>MultiLine</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;string, string&gt; SyntaxHighlighter { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional rich-text syntax highlighter invoked in multi-line mode when <code>Markdown</code> is <code>false</code>. Must preserve 1:1 visible character count (only wrapping tokens in TMP <code>&lt;color&gt;</code> tags) so caret positioning remains exact.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float ScrollOffsetY</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Current vertical scroll offset in UI units (for syncing an external line-number gutter).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;float&gt; OnScrollChanged { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional callback invoked whenever the vertical scroll offset changes in multi-line mode.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int CurrentLineIndex</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Zero-based logical line index of the caret while focused in multi-line mode, or <code>-1</code> when unfocused.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;int&gt; OnCaretLineChanged { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional callback invoked whenever the focused caret moves to a different logical line (or <code>-1</code> on blur).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool UnlockCursorWhenFocused { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether the mouse cursor should remain unlocked while this field is focused. Keep <code>false</code> for stationary WorldSpace screens (so camera free-look stays active and looking away auto-blurs), or <code>true</code> for handheld Tablets (latching free-cursor mode).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool RevertOnEscape { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether pressing <code>Escape</code> reverts edits made during the current focus session when <code>SubmitOnBlur</code> is enabled. Defaults to <code>true</code> for short prompts; set to <code>false</code> on code editors so Escape commits cleanly.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool CaptureTabKey { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether <code>Tab</code> / <code>Shift+Tab</code> and <code>Ctrl+/</code> edit indentation and comments instead of cycling field focus.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool UseMonospaceSpacing { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether to render text with fixed-width monospace glyph advance (<code>&lt;mspace&gt;</code>) for aligned code columns.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action OnSaveShortcut { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional callback invoked when the user presses <code>Ctrl+S</code> while this field is focused.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool SubmitOnBlur { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether auto-blurring (looking away or clicking outside) also fires <code>OnSubmitted</code> when the text was modified during this focus session. Defaults to <code>false</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float MaxFocusDistance { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Maximum world distance in metres before stationary-screen focus automatically drops.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public int MaxLength { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Maximum character count accepted by this field.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; FocusValidator { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional predicate evaluated each frame while focused; returning <code>false</code> blurs immediately.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; OnValueChanged { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Fired whenever the user edits or clears the text interactively.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; OnSubmitted { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Fired when the user submits (Enter in single-line, Ctrl+Enter in multi-line, or blur when <code>SubmitOnBlur</code> is <code>true</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action OnBlurred { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Fired when focus is released without submitting (for example via Escape, right-click, or clicking outside without edits).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsFocused</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> while this field actively holds keyboard typing focus.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Value</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Current raw text value stored in this field.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string Placeholder</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Placeholder caption shown when <code>Value</code> is empty and unfocused.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool IsAnyFocusedUnder(Transform root)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns <code>true</code> if any <code>ScreenInlineInput</code> descended from <code>root</code> currently holds focus, including inputs compiled into other mod assemblies.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public override bool UnlockCursor</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override string InputStateKey</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnDestroy()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetFontSize(float fontSize)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the editor font size and refreshes layout geometry.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetScrollNormalized(float normalizedTopToBottom)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Scrolls a multi-line input to a normalised position (<code>0</code> = top, <code>1</code> = bottom).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetValue(string value, bool notify = false)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the field&#39;s text value programmatically without firing <code>OnValueChanged</code> unless <code>notify</code> is <code>true</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ClearInteractive()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Clears the field interactively and notifies listeners.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void JumpToLine(int oneBasedLine)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Moves the caret to the start of the given 1-based line number, focuses the field, and scrolls it into view.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Focus(bool selectAllOnFocus = false)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Acquires keyboard typing focus on this field.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Blur(bool submit = false, bool silent = false)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Releases keyboard typing focus and optionally fires <code>OnSubmitted</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void OnPointerDown(PointerEventData eventData)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Focuses the field on pointer down and positions the caret near the clicked character (or selects the word / all text on a rapid double-click).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void OnDrag(PointerEventData eventData)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Extends range selection while dragging the pointer across text.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void OnScroll(PointerEventData eventData)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Scrolls multi-line text with the mouse wheel while unfocused (focused scroll is polled in <code>Update</code>).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnEscapePressed()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void OnSubmitPressed()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void Update()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>protected override void LateUpdate()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">-</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool CanUndo</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether at least one undo step is available.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool CanRedo</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether at least one redo step is available.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Undo()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Reverts the most recent edit step.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Redo()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Reapplies the most recently undone edit step.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void CopyToClipboard()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Copies the selected range (or entire buffer when unfocused) to the system clipboard.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void PasteFromClipboard()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Pastes sanitised clipboard text at the caret (or replaces the whole buffer when unfocused).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void ToggleComments()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Toggles <code>#</code> comments on the current or selected lines.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-inline-input-options"><code>ScreenInlineInputOptions</code></h2>
+				<p class="decl">public sealed class ScreenInlineInputOptions &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenInlineInputOptions.cs</p>
+				<p>Options object for creating a WorldSpace <code>ScreenInlineInput</code> via <code>ScreenInputBuilder.CreateInlineInput(UnityEngine.Transform, ScreenInlineInputOptions)</code>.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-inline-input-options-members" class="table-wrapper">
+					<table>
+						<caption id="screen-inline-input-options-members">ScreenInlineInputOptions Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public string Placeholder { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Placeholder text shown when empty.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public string InitialValue { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Initial raw value.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; OnValueChanged { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Callback invoked whenever the edited text changes.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Action&lt;string&gt; OnSubmitted { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Callback invoked on explicit submit.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float Height { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Fixed height (or &lt;= 0 for flexible height in multi-line mode).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public float FontSize { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Text font size.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool UnlockCursorWhenFocused { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether focusing unlocks the cursor (handheld tablets).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Func&lt;bool&gt; FocusValidator { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Optional validator checked each frame while focused.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool MultiLine { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether multiple lines are allowed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool Markdown { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether live in-place Markdown rendering is enabled.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool ShowScrollbar { get; set; }</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Whether a vertical scrollbar is attached in multi-line mode.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-inline-rename"><code>ScreenInlineRename</code></h2>
+				<p class="decl">public sealed class ScreenInlineRename &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenInlineRename.cs</p>
+				<p>Manages a WorldSpace title label that toggles in place into a <code>ScreenInlineInput</code> for diegetic renaming without 2D modal popups.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-inline-rename-members" class="table-wrapper">
+					<table>
+						<caption id="screen-inline-rename-members">ScreenInlineRename Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public TextMeshProUGUI Label</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Read-only title label shown while not editing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public ScreenInlineInput Input</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Inline text field shown while editing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public Button Button</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>RENAME</code> / <code>SAVE</code> toggle button.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public bool IsFocused</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary"><code>true</code> while the inline input holds keyboard focus.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void SetText(string text)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the displayed title text when not actively editing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Toggle()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Begins editing, or commits the current input text if already editing.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Begin()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Enters inline rename mode and focuses the input with all text selected.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public void Cancel()</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Exits inline rename mode without committing and releases keyboard focus.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-input-builder"><code>ScreenInputBuilder</code></h2>
+				<p class="decl">public static class ScreenInputBuilder &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenInputBuilder.cs</p>
+				<p>Builds WorldSpace-safe selection and text-entry controls (dropdowns wired with <code>MyGraphicsRaycaster</code>, inline-capable prompt fields backed by <code>TextPromptModal</code> or <code>ScreenInlineInput</code>, and colour swatch strips).</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-input-builder-members" class="table-wrapper">
+					<table>
+						<caption id="screen-input-builder-members">ScreenInputBuilder Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static bool PreferInlineInput</code></td>
+								<td data-label="Kind">Property</td>
+								<td data-label="Summary">Process-wide opt-in controlling whether <code>CreatePrompt</code> fields capture keyboard input inline on the 3D screen instead of opening <code>TextPromptModal</code>. Defaults to <code>false</code> (standard modal popups). Stored in <code>AppDomain.CurrentDomain</code> so mods compiled against UIKit share the preference without cross-mod dependencies.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static TMP_Dropdown CreateDropdown( Transform parent, IReadOnlyList&lt;string&gt; options, Action&lt;int&gt; onChanged, float height = 34f, float fontSize = 15f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a WorldSpace-safe <code>TMP_Dropdown</code> pre-wired with Stationeers&#39; <code>MyGraphicsRaycaster</code> so 3D crosshair clicks work reliably on popup items.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static (Button promptButton, TextMeshProUGUI valueLabel) CreatePrompt( Transform parent, string promptTitle, string placeholder, string initialValue, Action&lt;string&gt; onSubmitted, float height = 0f, bool multiLine = false, bool markdown = false, Action&lt;string&gt; onValueChanged = null, bool unlockCursorWhenFocused = false, Func&lt;bool&gt; focusValidator = null )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates a 3D-screen text field button (single-line, multi-line, or Markdown). By default opens <code>TextPromptModal</code> when clicked; automatically switches to inline typing on the 3D screen when <code>PreferInlineInput</code> is <code>true</code>. Pass <code>height</code> = <code>0</code> for the default height (34 px single-line, 104 px multi-line), &lt; <code>0</code> for a flexible-height multi-line field, or &gt; <code>0</code> for an explicit fixed height.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetPromptValue(Button promptButton, string value)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the stored value and display styling of a prompt field created by <code>CreatePrompt</code> without triggering its submit callback (safe for applying network state updates).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static string GetPromptValue(Button promptButton)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Returns the current stored value of a prompt field created by <code>CreatePrompt</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenInlineInput CreateInlineInput(Transform parent, ScreenInlineInputOptions options)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates an inline WorldSpace text input using an <code>ScreenInlineInputOptions</code> object.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenInlineInput CreateInlineInput( Transform parent, string placeholder = &quot;Search...&quot;, string initialValue = &quot;&quot;, Action&lt;string&gt; onValueChanged = null, Action&lt;string&gt; onSubmitted = null, float height = 34f, float fontSize = 14f, bool unlockCursorWhenFocused = false, Func&lt;bool&gt; focusValidator = null, bool multiLine = false, bool markdown = false, bool showScrollbar = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates an inline WorldSpace text input directly on a 3D screen (single-line, multi-line, or Markdown). Pass <code>unlockCursorWhenFocused</code> = <code>false</code> for stationary Consoles / Computers (keeps camera free-look active and auto-blurs when looking away), or <code>true</code> for handheld Tablets (latches free-cursor typing mode until Enter, Escape, right-click, or clicking outside).</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static List&lt;Image&gt; CreateColorSwatchStrip( Transform parent, IReadOnlyList&lt;Color&gt; colors, int selectedIndex, Action&lt;int&gt; onSelected, float height = 26f )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Builds a compact horizontal row of clickable colour swatch buttons for WorldSpace screens. Returns the outer border <code>Image</code> list so selection can be updated externally via <code>SetColorSwatchSelected</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void SetColorSwatchSelected(IReadOnlyList&lt;Image&gt; borders, int selectedIndex)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Updates the active selection border on a colour swatch strip created by <code>CreateColorSwatchStrip</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static void DismissOpenDropdownsUnder(Transform root)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Closes any open <code>TMP_Dropdown</code> popups descended from <code>root</code>.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static bool HandleScrollDelta(ScreenInlineInput input, Vector2 scrollDelta)</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Forwards a tablet or handheld scroll-wheel <code>scrollDelta</code> into a multi-line <code>ScreenInlineInput</code>. Returns <code>true</code> if the scroll delta was consumed.</td>
+							</tr>
+							<tr>
+								<td data-label="Signature"><code>public static ScreenInlineRename CreateInlineRename( Transform parent, Action&lt;string&gt; onCommit, string placeholder = &quot;Name...&quot;, float titleFontSize = 15f, float inputHeight = 28f, float inputFontSize = 13f, int maxLength = 32, float buttonWidth = 68f, float buttonHeight = 26f, bool unlockCursorWhenFocused = false )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates an inline-editable title slot (<code>TextMeshProUGUI</code> swapped with a <code>ScreenInlineInput</code> when editing) paired with a <code>RENAME</code> / <code>SAVE</code> toggle button.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="screen-stepper"><code>ScreenStepper</code></h2>
+				<p class="decl">public static class ScreenStepper &middot; Stationeers.ScreenKit &middot; src/Inputs/ScreenStepper.cs</p>
+				<p>Builds compact inline <code>[- / value / +]</code> stepper controls for WorldSpace screens.</p>
+				<div tabindex="0" role="region" aria-labelledby="screen-stepper-members" class="table-wrapper">
+					<table>
+						<caption id="screen-stepper-members">ScreenStepper Members</caption>
+						<thead><tr><th scope="col">Signature</th><th scope="col">Kind</th><th scope="col">Summary</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Signature"><code>public static (GameObject Row, Button PrevButton, TextMeshProUGUI ValueLabel, Button NextButton) CreateInline( Transform parent, string initialValue, Action onPrev, Action onNext, string prevSymbol = &quot;-&quot;, string nextSymbol = &quot;+&quot;, float buttonWidth = 28f, float height = 26f, float fontSize = 11.5f, float valueWidth = 0f, ScreenVariant buttonVariant = ScreenVariant.Neutral )</code></td>
+								<td data-label="Kind">Method</td>
+								<td data-label="Summary">Creates an inline horizontal stepper row with left/right step buttons flanking a centred readout label.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers ScreenKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>
