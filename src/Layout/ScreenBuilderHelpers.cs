@@ -30,6 +30,9 @@ internal static class ScreenBuilderHelpers {
 		motherboard.Screens.Add(root);
 
 		if (motherboard.ParentComputer != null && motherboard.ParentComputer.Screen != null) {
+			// Deactivate while parenting and zeroing offsets so ScreenViewportScaler does not run
+			// re-entrantly during RectTransform.offsetMin/offsetMax resets.
+			root.SetActive(false);
 			root.transform.SetParent(motherboard.ParentComputer.Screen.transform, worldPositionStays: false);
 			root.transform.localRotation = Quaternion.identity;
 			root.transform.localPosition = new Vector3(0f, 0f, motherboard.ParentComputer.ZOffset());

@@ -65,6 +65,10 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 	private Vector2 _lastLossyScale;
 	private bool _applyingApertureFit;
 	private bool _apertureFitApplied;
+	private bool _apertureFitDirty;
+	private Vector2 _appliedTargetMin;
+	private Vector2 _appliedTargetMax;
+	private float _appliedTargetLocalZ;
 	private float _computerConcentricRadiusCanvas;
 	private Assets.Scripts.Objects.Thing _fittedHostThing;
 
@@ -99,6 +103,16 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 	/// <inheritdoc />
 	protected override void OnRectTransformDimensionsChange() {
 		base.OnRectTransformDimensionsChange();
+		if (_applyingApertureFit) {
+			return;
+		}
+		// Never mutate offsetMin/offsetMax re-entrantly from inside RectTransform.set_offsetMin/set_offsetMax
+		// (e.g. Computer.OnChildEnterInventory zeroing offsets on Motherboard.Screens): Unity completes the
+		// outer setter by adding the pre-callback delta to anchoredPosition, leaving the screen shifted.
+		if (_apertureFitApplied) {
+			_apertureFitDirty = true;
+			return;
+		}
 		UpdateViewportScale();
 	}
 
@@ -116,9 +130,18 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 
 		Vector3 lossy = transform.lossyScale;
 		Vector2 xy = new(lossy.x, lossy.y);
-		if (xy != _lastLossyScale) {
+		if (xy != _lastLossyScale || _apertureFitDirty || HasApertureDrift()) {
 			UpdateViewportScale();
 		}
+	}
+
+	private bool HasApertureDrift() {
+		if (!_apertureFitApplied || transform is not RectTransform rootRect) {
+			return false;
+		}
+		return (rootRect.offsetMin - _appliedTargetMin).sqrMagnitude > 0.001f
+			|| (rootRect.offsetMax - _appliedTargetMax).sqrMagnitude > 0.001f
+			|| Mathf.Abs(rootRect.localPosition.z - _appliedTargetLocalZ) > 0.001f;
 	}
 
 	/// <summary>
@@ -314,12 +337,18 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 		}
 
 		_computerConcentricRadiusCanvas = Mathf.Max(4f, fit.CornerRadius);
-		Vector2 targetMin = new(fit.MinX - parentBounds.xMin, fit.MinY - parentBounds.yMin);
-		Vector2 targetMax = new(fit.MaxX - parentBounds.xMax, fit.MaxY - parentBounds.yMax);
-		float parentZInCanvas = canvas.transform.InverseTransformPoint(parentRect.position).z;
-		float targetLocalZ = (fit.ScreenZ - FlushClearanceCanvasUnits) - parentZInCanvas;
+		Vector3 parentOriginInCanvas = canvas.transform.InverseTransformPoint(parentRect.position);
+		Vector2 targetMin = new(
+			(fit.MinX - parentOriginInCanvas.x) - parentBounds.xMin,
+			(fit.MinY - parentOriginInCanvas.y) - parentBounds.yMin
+		);
+		Vector2 targetMax = new(
+			(fit.MaxX - parentOriginInCanvas.x) - parentBounds.xMax,
+			(fit.MaxY - parentOriginInCanvas.y) - parentBounds.yMax
+		);
+		float targetLocalZ = (fit.ScreenZ - FlushClearanceCanvasUnits) - parentOriginInCanvas.z;
 
-		ApplyApertureRectOffsets(rootRect, targetMin, targetMax, targetLocalZ);
+		bool geometryChanged = ApplyApertureRectOffsets(rootRect, targetMin, targetMax, targetLocalZ);
 		ComputerApertureFitter.EnsureHostScreenColliderCoversAperture(hostThing, canvas, fit);
 		if (!ReferenceEquals(_fittedHostThing, hostThing)) {
 			if (_fittedHostThing != null) {
@@ -328,6 +357,9 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 			_fittedHostThing = hostThing;
 		}
 		ScreenLodBridge.SetCaptureRect(hostThing, rootRect);
+		if (geometryChanged) {
+			ScreenLodBridge.NotifyDirty(hostThing);
+		}
 	}
 
 	private bool TryResolveHostApertureFit(
@@ -360,12 +392,17 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 		return true;
 	}
 
-	private void ApplyApertureRectOffsets(RectTransform rootRect, Vector2 targetMin, Vector2 targetMax, float targetLocalZ) {
+	private bool ApplyApertureRectOffsets(RectTransform rootRect, Vector2 targetMin, Vector2 targetMax, float targetLocalZ) {
 		_apertureFitApplied = true;
+		_apertureFitDirty = false;
+		_appliedTargetMin = targetMin;
+		_appliedTargetMax = targetMax;
+		_appliedTargetLocalZ = targetLocalZ;
+
 		bool offsetsChanged = (rootRect.offsetMin - targetMin).sqrMagnitude > 0.001f
 			|| (rootRect.offsetMax - targetMax).sqrMagnitude > 0.001f;
 		bool zChanged = Mathf.Abs(rootRect.localPosition.z - targetLocalZ) > 0.001f;
-		if (!offsetsChanged && !zChanged) return;
+		if (!offsetsChanged && !zChanged) return false;
 
 		_applyingApertureFit = true;
 		try {
@@ -381,6 +418,7 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 		} finally {
 			_applyingApertureFit = false;
 		}
+		return true;
 	}
 
 	private void ResetApertureOffsetsIfNeeded(RectTransform rootRect) {
@@ -392,6 +430,7 @@ public sealed class ScreenViewportScaler : UIBehaviour {
 			return;
 		}
 		_apertureFitApplied = false;
+		_apertureFitDirty = false;
 
 		Assets.Scripts.Objects.Electrical.Computer hostComputer = GetComponentInParent<Assets.Scripts.Objects.Electrical.Computer>();
 		float defaultZ = hostComputer != null ? hostComputer.ZOffset() : 0f;
